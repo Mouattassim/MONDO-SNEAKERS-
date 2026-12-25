@@ -140,9 +140,8 @@ header .wrap{gap:18px}
 .hero h1,footer div{direction:ltr}
 /* بطاقات القسم السفلي: الصورة كاملة دون قص */
 .track.life{align-items:flex-start}
-.life .art{height:auto;display:block}
-.life .art .ph.own{position:static;height:auto}
-.life .art .ph.own img{height:auto;object-fit:contain}
+.life .art{height:auto;aspect-ratio:4/5}
+.life .art .ph.own img{object-fit:contain;object-position:top}
 </style>
 
 <!-- ================= صور المنتجات =================
@@ -326,6 +325,14 @@ hl.addEventListener("scroll",()=>{if(Date.now()<lock)return;const i=near(hl);if(
 new IntersectionObserver(e=>seen=e[0].isIntersecting).observe(hl);
 setInterval(()=>{if(!playing||!seen)return;p+=2;if(p>=100){const i=(cur+1)%H.length;lock=Date.now()+900;mark(i);go(hl,i)}else dots.children[cur].style.setProperty("--p",p+"%")},80);
 mark(0);icon();
+
+// تبديل صور البطاقات السفلية تلقائياً كل 3 ثوان
+const lt=$("#life");let lseen=false,lwait=0;
+new IntersectionObserver(e=>lseen=e[0].isIntersecting,{threshold:.4}).observe(lt);
+const hold=()=>lwait=Date.now()+5000;
+["touchstart","touchmove","pointerdown","wheel"].forEach(v=>lt.addEventListener(v,hold,{passive:true}));
+$(".arrows").addEventListener("click",hold);
+if(!matchMedia("(prefers-reduced-motion:reduce)").matches)setInterval(()=>{if(lseen&&Date.now()>lwait)go(lt,(near(lt)+1)%lt.children.length)},3000);
 
 // scroll story
 const roll=$("#roll"),steps=$$(".step");let last=-1;
