@@ -138,6 +138,11 @@ header .wrap{gap:18px}
 :lang(ar) h2{line-height:1.35}
 :lang(ar) .stats strong{font-size:clamp(24px,6.5vw,44px)}
 .hero h1,footer div{direction:ltr}
+/* بطاقات القسم السفلي: الصورة كاملة دون قص */
+.track.life{align-items:flex-start}
+.life .art{height:auto;display:block}
+.life .art .ph.own{position:static;height:auto}
+.life .art .ph.own img{height:auto;object-fit:contain}
 </style>
 
 <!-- ================= صور المنتجات =================
@@ -301,7 +306,7 @@ $$("[data-hp]").forEach(e=>e.innerHTML=hp(1));
 const H=[["Comfort that goes with you, from home to street.",1,"#1a1a1d","-20% -10% 0"],["Soft foam for long hours on your feet.",4,"#4a0f14","-55% -30% 0"],["Easy to rinse, quick to dry.",0,"#2a2140","-30% 5% 0"],["Roomy shape that lets your toes move.",3,"#16313a","0 -10%"]];
 $("#hl").innerHTML=H.map(([t,c,tone,m],j)=>`<div class="slide" style="--tone:${tone};--m:${m}"><div class="art">${hp(c,"h"+j)}</div><p>${t}</p></div>`).join("");
 const L=[["Walk at your pace",3,"#5d86a5","Walking.","Light enough for daily errands."],["Made for comfort",4,"#c4323a","Comfort.","Soft support under your feet."],["For the whole family",0,"#6c5f8c","Family.","Find a colour for everyone."]];
-$("#life").innerHTML=L.map(([h,c,tone,a,t],j)=>`<div><div class="art" style="--tone:${tone}"><h3>${h}</h3>${hp(c,"l"+j)}</div><p><b>${a}</b> ${t}</p></div>`).join("");
+$("#life").innerHTML=L.map(([h,c,tone,a,t],j)=>`<div><div class="art" style="--tone:${tone}">${hp(c,"l"+j)}</div></div>`).join("");
 const mid=e=>{const r=e.getBoundingClientRect();return r.left+r.width/2};
 const go=(t,i)=>t.scrollBy({left:mid(t.children[i])-mid(t),behavior:"smooth"});
 const near=t=>{const d=[...t.children].map(c=>Math.abs(mid(c)-mid(t)));return d.indexOf(Math.min(...d))};
