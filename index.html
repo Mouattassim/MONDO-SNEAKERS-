@@ -226,7 +226,7 @@ section{padding-block:96px}
 <button id="cbtn" aria-label="Bag"><svg class="i" viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6zM9 8V6a3 3 0 0 1 6 0v2"/></svg></button><span id="bagn"></span>
 <button id="open" aria-label="Menu"><svg class="i" viewBox="0 0 24 24"><path d="M4 9h16M4 15h16"/></svg></button>
 </div><div id="langs" role="menu" hidden></div></header>
-<nav id="menu" hidden><button aria-label="Close">✕</button><a href="#story">Design</a><a href="#highlights">Highlights</a><a href="#sound">Layers</a><a href="#everyday">Everyday</a></nav>
+<nav id="menu" hidden><button aria-label="Close">✕</button><a href="#story">Design</a><a href="#highlights">Highlights</a><a href="#sound">Layers</a></nav>
 
 <div class="panel" id="search" role="dialog" aria-label="Search" hidden><div><div class="top">Search<button data-x aria-label="Close">✕</button></div>
 <input id="q" type="search" placeholder="Try: red, comfort, layers" aria-label="Search the store" autocomplete="off"><div id="results"></div></div></div>
@@ -268,13 +268,12 @@ section{padding-block:96px}
 <p class="lead"><b>Soft foam meets your foot at every step</b> and keeps walking pleasant. Pick your usual size and enjoy the roomy fit.</p>
 <div class="stats"><div>Built in<strong>3 layers</strong>that work together</div><div>Goes on in<strong>1 step</strong>with no laces</div></div></section>
 
-<section id="everyday"><div class="wrap"><h2 style="text-align:center">Easy from the first minute.</h2>
-<div class="track life" id="life"></div>
-<div class="arrows"><button data-d="-1" aria-label="Previous">‹</button><button data-d="1" aria-label="Next">›</button></div></div></section>
+
 
 <section class="wrap"><h2>Pick your colour.</h2>
 <div class="card pick"><div class="stage" id="pstage" data-hp></div><h3>CROCSI</h3><p>Soft, light and easy to clean.</p>
-<div class="sw" id="sw"></div><small id="cname" aria-live="polite"></small><div class="buy"><bdi data-price="1"></bdi> <button class="btn" data-buy>Buy</button></div></div></section>
+<div class="sw" id="sw"></div><small id="cname" aria-live="polite"></small><div class="buy"><bdi data-price="1"></bdi> <button class="btn" data-buy>Buy</button></div></div>
+<div class="serv" id="serv"></div></section>
 </main>
 <footer class="wrap"><div>CROCSI</div><small>Walk in comfort</small></footer>
 <p id="toast" role="status" hidden></p>
@@ -339,13 +338,9 @@ $$("[data-hp]").forEach(e=>e.innerHTML=hp(1));
 
 const H=[["Comfort that goes with you, from home to street.",1,"#1a1a1d","-20% -10% 0"],["Soft foam for long hours on your feet.",4,"#4a0f14","-55% -30% 0"],["Easy to rinse, quick to dry.",0,"#2a2140","-30% 5% 0"],["Roomy shape that lets your toes move.",3,"#16313a","0 -10%"]];
 $("#hl").innerHTML=H.map(([t,c,tone,m],j)=>`<div class="slide" style="--tone:${tone};--m:${m}"><div class="art">${hp(c,"h"+j)}</div><p>${t}</p></div>`).join("");
-const L=[["Walk at your pace",3,"#5d86a5","Walking.","Light enough for daily errands."],["Made for comfort",4,"#c4323a","Comfort.","Soft support under your feet."],["For the whole family",0,"#6c5f8c","Family.","Find a colour for everyone."]];
-$("#life").innerHTML=L.map(([h,c,tone,a,t],j)=>`<div><div class="art" style="--tone:${tone}">${hp(c,"l"+j)}</div></div>`).join("");
 const mid=e=>{const r=e.getBoundingClientRect();return r.left+r.width/2};
 const go=(t,i)=>t.scrollBy({left:mid(t.children[i])-mid(t),behavior:"smooth"});
 const near=t=>{const d=[...t.children].map(c=>Math.abs(mid(c)-mid(t)));return d.indexOf(Math.min(...d))};
-$$(".arrows button").forEach(b=>b.onclick=()=>{const t=$("#life");go(t,Math.max(0,Math.min(2,near(t)+ +b.dataset.d)))});
-
 // autoplay highlights
 let cur=0,p=0,playing=!matchMedia("(prefers-reduced-motion:reduce)").matches,seen=false;
 const hl=$("#hl"),dots=$("#dots"),play=$("#play");
@@ -361,13 +356,6 @@ new IntersectionObserver(e=>seen=e[0].isIntersecting).observe(hl);
 setInterval(()=>{if(!playing||!seen)return;p+=2;if(p>=100){const i=(cur+1)%H.length;lock=Date.now()+900;mark(i);go(hl,i)}else dots.children[cur].style.setProperty("--p",p+"%")},80);
 mark(0);icon();
 
-// تبديل صور البطاقات السفلية تلقائياً كل 3 ثوان
-const lt=$("#life");let lseen=false,lwait=0;
-new IntersectionObserver(e=>lseen=e[0].isIntersecting,{threshold:.4}).observe(lt);
-const hold=()=>lwait=Date.now()+5000;
-["touchstart","touchmove","pointerdown","wheel"].forEach(v=>lt.addEventListener(v,hold,{passive:true}));
-$(".arrows").addEventListener("click",hold);
-if(!matchMedia("(prefers-reduced-motion:reduce)").matches)setInterval(()=>{if(lseen&&Date.now()>lwait)go(lt,(near(lt)+1)%lt.children.length)},3000);
 
 // scroll story
 const roll=$("#roll"),steps=$$(".step");let last=-1;
@@ -383,6 +371,8 @@ $(".eq").innerHTML=[90,70,80].map((w,i)=>`<i style="width:${w}%;animation-delay:
 let color=1;const sw=$("#sw");sw.innerHTML=C.map(c=>`<button style="--s:${c[2]}" aria-label="${c[0]}"></button>`).join("");
 function pick(i){color=i;paint($("#pstage"),i);$("#cname").textContent=tr(C[i][0]);[...sw.children].forEach((b,j)=>b.setAttribute("aria-pressed",i==j))}
 [...sw.children].forEach((b,i)=>b.onclick=()=>pick(i));pick(1);
+
+$("#serv").innerHTML=[["Delivery available","At your door in two to four days.","M2 6h11v11H2zM13 10h5l3 4v3h-8M6 19a2 2 0 1 0 .1 0M17 19a2 2 0 1 0 .1 0"],["Easy returns","Send it back if it isn't for you.","M9 6 4 11l5 5M4 11h10a6 6 0 0 1 0 12"],["Size exchange","Swap for a size that fits better.","M4 9a8 8 0 0 1 14-3l2 2M20 3v5h-5M20 15a8 8 0 0 1-14 3l-2-2M4 21v-5h5"]].map(([h,t,d])=>`<div class="card"><svg class="i" viewBox="0 0 24 24"><path d="${d}"/></svg><h3>${h}</h3><p>${t}</p></div>`).join("");
 
 let tt;
 function toast(m){const t=$("#toast");t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,2200)}
@@ -510,8 +500,8 @@ draw();
 // search: [title, type, extra words, section or colour index]
 const X=[...C.map((c,i)=>[c[0]+" Crocs","Colour","color colour لون حذاء crocs "+["بنفسجي","أسود رمادي","بيج","أزرق","أحمر"][i],i]),
 ["Walking comfort","Feature","walk step مشي راحة",".anc"],["Layers","Feature","upper footbed outsole طبقات","#sound"],
-["Highlights","Section","comfort foam rinse مميزات راحة","#highlights"],["Everyday comfort","Feature","walking family مشي عائلة","#everyday"],
-["Price and colours","Shop","buy cost سعر شراء الوان","#sw"]];
+["Highlights","Section","comfort foam rinse مميزات راحة","#highlights"],
+["Price and colours","Shop","buy cost سعر شراء الوان","#sw"],["Delivery and returns","Service","shipping pay trade توصيل ارجاع دفع","#serv"]];
 function find(){const q=$("#q").value.trim().toLowerCase(),r=X.filter(x=>(x[0]+" "+x[1]+" "+x[2]+" "+tr(x[0])+" "+tr(x[1])).toLowerCase().includes(q));
 $("#results").innerHTML=r.length?r.map(x=>`<button class="res" data-n="${X.indexOf(x)}"><i style="${typeof x[3]=="number"?"--s:"+C[x[3]][2]:""}"></i>${x[0]}<small>${x[1]}</small></button>`).join(""):`<p style="padding:20px 4px;color:var(--mute)">No results. Try a colour or "battery".</p>`;translate($("#results"))}
 $("#q").oninput=find;
