@@ -5,10 +5,11 @@
 <title>MA STORE</title>
 <meta name="claude:search" content="A dark product landing page for MA STORE wireless headphones, with scroll-driven colour changes, auto-playing highlights, a noise cancellation ring and a colour picker.">
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
 <style>
 /* single dark look: full-width black bands, one centred column */
-:root{--bg:#000;--card:#111113;--fg:#f5f5f7;--mute:#86868b;--blue:#0a72e8;--c:#2b2f36;color-scheme:dark}
+:root{--bg:#000;--card:#111113;--fg:#f5f5f7;--mute:#86868b;--blue:#0a72e8;--c:#2b2f36;--head:#0d0d0fd9;--sheet:#0b0b0d;--menu:#141416;--chip:#232326;--field:#1c1c1f;--line:#333;--g1:#fff;--g2:#666;--shadow:#000;color-scheme:dark}
+:root[data-theme=light]{--bg:#fff;--card:#f5f5f7;--fg:#1d1d1f;--mute:#6e6e73;--head:#ffffffd9;--sheet:#fff;--menu:#f5f5f7;--chip:#e8e8ed;--field:#f5f5f7;--line:#d2d2d7;--g1:#1d1d1f;--g2:#77777d;--shadow:#fff;color-scheme:light}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--fg);font:16px/1.45 Inter,system-ui,sans-serif}
@@ -19,12 +20,12 @@ button:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 h2{font-size:clamp(30px,7vw,52px);letter-spacing:-.03em;line-height:1.08}
 main{overflow-x:clip}
 section{padding-block:72px;scroll-margin-top:56px}
-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:#0d0d0fd9;backdrop-filter:blur(16px)}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--head);backdrop-filter:blur(16px)}
 header .wrap{display:flex;align-items:center;gap:26px;height:56px}
-header .logo{margin-right:auto}
+header .logo{margin-inline-end:auto;color:var(--fg)}
 svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-#bagn{font-size:12px;margin-left:-22px}
-#menu{position:fixed;inset:0;z-index:20;background:#141416;padding:calc(env(safe-area-inset-top,0px) + 20px) 40px;display:flex;flex-direction:column;gap:12px}
+#bagn{font-size:12px;margin-inline-start:-18px}
+#menu{position:fixed;inset:0;z-index:20;background:var(--menu);padding:calc(env(safe-area-inset-top,0px) + 20px) 40px;display:flex;flex-direction:column;gap:12px}
 #menu button{align-self:flex-end;font-size:28px}
 #menu a{color:var(--fg);text-decoration:none;font-size:32px;font-weight:600;letter-spacing:-.02em;animation:up .4s both}
 #menu a:nth-of-type(2){animation-delay:.06s}#menu a:nth-of-type(3){animation-delay:.12s}#menu a:nth-of-type(4){animation-delay:.18s}
@@ -33,14 +34,14 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stro
 .hp{display:block;width:100%;height:auto;overflow:visible}
 .hp stop,.hp .tint{transition:stop-color .6s,fill .6s,stroke .6s}
 .hero{text-align:center;padding-block:40px 64px}
-.hero h1{white-space:nowrap;font-size:clamp(48px,17vw,140px);font-weight:800;letter-spacing:-.05em;line-height:1;background:linear-gradient(#fff 45%,#666);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h1{white-space:nowrap;font-size:clamp(48px,17vw,140px);font-weight:800;letter-spacing:-.05em;line-height:1;background:linear-gradient(var(--g1) 45%,var(--g2));-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero .stage{max-width:420px;margin:-28px auto 0;position:relative;animation:up 1s both}
 .refl{transform:scaleY(-1);opacity:.22;height:110px;overflow:hidden;-webkit-mask:linear-gradient(transparent,#000);mask:linear-gradient(transparent,#000);pointer-events:none}
 .hero p{font-size:14px;font-weight:600;margin-top:18px}
 #story{padding:0;position:relative}
 .pin{position:sticky;top:56px;height:min(62vh,520px);display:grid;place-items:center;z-index:0}
 .pin>div{width:min(78%,380px)}
-.step{position:relative;z-index:1;min-height:70vh;display:flex;flex-direction:column;justify-content:flex-end;text-align:center;padding-bottom:6vh;text-shadow:0 2px 14px #000}
+.step{position:relative;z-index:1;min-height:70vh;display:flex;flex-direction:column;justify-content:flex-end;text-align:center;padding-bottom:6vh;text-shadow:0 2px 14px var(--shadow)}
 .step p{color:var(--mute);font-weight:600;font-size:20px;margin-top:12px}
 .track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-block:28px 20px}
 .track>*{flex:0 0 86%;min-width:0;scroll-snap-align:center}
@@ -49,16 +50,16 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stro
 .slide .art svg{width:120%;margin:var(--m)}
 .slide p{padding:0 28px 34px;font-weight:600}
 .ctl{display:flex;justify-content:center;gap:12px}
-.ctl>*{background:#232326;border-radius:99px;height:56px;display:flex;align-items:center;justify-content:center}
+.ctl>*{background:var(--chip);border-radius:99px;height:56px;display:flex;align-items:center;justify-content:center}
 #play{width:56px}
 #dots{padding:0 24px;gap:14px}
 #dots button{width:8px;height:8px;border-radius:9px;background:#77777d;transition:width .3s;overflow:hidden}
 #dots button[aria-current=true]{width:48px}
-#dots button[aria-current=true]::after{content:"";display:block;height:100%;background:#fff;width:var(--p,0%)}
+#dots button[aria-current=true]::after{content:"";display:block;height:100%;background:var(--fg);width:var(--p,0%)}
 .depth{background:linear-gradient(#5b86a6,#1d3446 60%,#000);text-align:center}
 .depth>.wrap>p{font-weight:600;font-size:20px;margin-top:14px}
 .eq{display:flex;align-items:center;justify-content:center;gap:5px;height:220px;margin-top:30px}
-.eq i{width:6px;border-radius:9px;background:#fff;height:var(--h);animation:eq 1.4s ease-in-out infinite alternate}
+.eq i{width:6px;border-radius:9px;background:var(--fg);height:var(--h);animation:eq 1.4s ease-in-out infinite alternate}
 @keyframes eq{to{transform:scaleY(.25)}}
 .feat{margin-top:52px;color:var(--mute);font-weight:600;font-size:18px}
 .feat svg{width:46px;height:46px;color:var(--fg);display:block;margin-bottom:18px}
@@ -70,21 +71,21 @@ b,.feat b{color:var(--fg)}
 @keyframes spin{to{transform:rotate(1turn)}}
 .ring h2{font-size:clamp(30px,8vw,48px);background:linear-gradient(100deg,#ffd9a8,#fff,#b7ccff);-webkit-background-clip:text;background-clip:text;color:transparent;margin-top:6px}
 .ring span{font-weight:600;font-size:18px}
-.anc .lead{text-align:left;color:var(--mute);font-weight:600;font-size:18px;margin-top:24px}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:24px;text-align:left;margin-top:44px;color:var(--mute);font-weight:600}
-.stats div{border-top:1px solid #333;padding-top:20px}
+.anc .lead{text-align:start;color:var(--mute);font-weight:600;font-size:18px;margin-top:24px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:24px;text-align:start;margin-top:44px;color:var(--mute);font-weight:600}
+.stats div{border-top:1px solid var(--line);padding-top:20px}
 .stats strong{display:block;color:var(--fg);font-size:clamp(30px,8vw,48px);letter-spacing:-.04em}
 .life .art{height:440px;border-radius:24px;background:var(--tone);position:relative;overflow:hidden;display:grid;place-items:center}
 .life h3{position:absolute;top:28px;inset-inline:16px;text-align:center;font-size:28px;line-height:1.15}
 .life p{color:var(--mute);font-weight:600;font-size:14px;padding:16px 8px 0}
 .arrows{display:flex;justify-content:flex-end;gap:12px}
-.arrows button{width:42px;height:42px;border-radius:50%;background:#232326;font-size:22px}
+.arrows button{width:42px;height:42px;border-radius:50%;background:var(--chip);font-size:22px}
 .card{background:var(--card);border-radius:30px;padding:32px}
 .pick{text-align:center;margin-top:36px}
 .pick .stage{max-width:320px;margin:0 auto 24px}
 .pick h3{font-size:28px}
 .sw{display:flex;justify-content:center;gap:12px;margin:24px 0 8px}
-.sw button{width:36px;height:36px;border-radius:50%;border:2px solid #333;background:var(--s);box-shadow:inset 0 0 0 3px var(--card)}
+.sw button{width:36px;height:36px;border-radius:50%;border:2px solid var(--line);background:var(--s);box-shadow:inset 0 0 0 3px var(--card)}
 .sw button[aria-pressed=true]{border-color:var(--blue)}
 .buy{display:flex;justify-content:center;align-items:center;gap:24px;margin-top:28px;font-size:22px;font-weight:700}
 .buy .btn{font-size:16px}
@@ -92,22 +93,22 @@ b,.feat b{color:var(--fg)}
 .serv svg{width:36px;height:36px;color:var(--blue)}
 .serv h3{margin:24px 0 8px}
 footer{text-align:center;overflow:hidden;padding-bottom:28px}
-footer div{font-size:min(16vw,140px);font-weight:800;letter-spacing:-.06em;line-height:1.1;background:linear-gradient(#fff 40%,#666);-webkit-background-clip:text;background-clip:text;color:transparent}
+footer div{font-size:min(16vw,140px);font-weight:800;letter-spacing:-.06em;line-height:1.1;background:linear-gradient(var(--g1) 40%,var(--g2));-webkit-background-clip:text;background-clip:text;color:transparent}
 footer small{color:var(--mute)}
-#toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 20px);translate:-50% 0;background:#fff;color:#000;border-radius:99px;padding:10px 20px;z-index:15;width:max-content;max-width:90%}
+#toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 20px);translate:-50% 0;background:var(--fg);color:var(--bg);border-radius:99px;padding:10px 20px;z-index:15;width:max-content;max-width:90%}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-.panel{position:fixed;inset:0;z-index:20;background:#0b0b0d;overflow-y:auto;padding:calc(env(safe-area-inset-top,0px) + 20px) max(20px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 24px) max(20px,env(safe-area-inset-left,0px))}
+.panel{position:fixed;inset:0;z-index:20;background:var(--sheet);overflow-y:auto;padding:calc(env(safe-area-inset-top,0px) + 20px) max(20px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 24px) max(20px,env(safe-area-inset-left,0px))}
 .panel>div{max-width:560px;margin:auto}
 .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;font-size:26px;font-weight:700}
-#q{width:100%;font:inherit;font-size:18px;background:#1c1c1f;color:var(--fg);border:1px solid #333;border-radius:16px;padding:14px 18px}
-.res{display:flex;align-items:center;gap:12px;width:100%;text-align:start;padding:16px 4px;border-bottom:1px solid #222;font-weight:600}
+#q{width:100%;font:inherit;font-size:18px;background:var(--field);color:var(--fg);border:1px solid var(--line);border-radius:16px;padding:14px 18px}
+.res{display:flex;align-items:center;gap:12px;width:100%;text-align:start;padding:16px 4px;border-bottom:1px solid var(--line);font-weight:600}
 .res i{width:22px;height:22px;border-radius:50%;background:var(--s,#333);flex:none}
 .res small{margin-inline-start:auto;color:var(--mute);font-weight:500}
-.item{display:flex;gap:14px;align-items:center;padding:16px 0;border-bottom:1px solid #222}
+.item{display:flex;gap:14px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
 .item .th{width:84px;flex:none}
 .item .info{flex:1;min-width:0}
 .qty{display:flex;align-items:center;gap:14px;margin-top:8px}
-.qty button{width:32px;height:32px;border-radius:50%;background:#232326}
+.qty button{width:32px;height:32px;border-radius:50%;background:var(--chip)}
 .qty .rm{width:auto;background:none;color:#4ea1ff;margin-inline-start:auto}
 .total{display:flex;justify-content:space-between;font-size:22px;font-weight:700;margin:24px 0 8px}
 #bagn:empty{display:none}
@@ -117,6 +118,24 @@ footer small{color:var(--mute)}
 .slide .art .ph.own,.life .art .ph.own{position:absolute;inset:0;height:100%}
 .slide .art .ph.own img,.life .art .ph.own img{width:100%;height:100%;aspect-ratio:auto;object-fit:cover}
 .life h3{z-index:1;text-shadow:0 1px 10px #0009}
+header .wrap{gap:18px}
+#lbtn{display:flex;align-items:center;gap:4px}
+.flag{width:24px;height:16px;border-radius:3px;display:block;flex:none;box-shadow:0 0 0 1px #8886}
+#langs{position:absolute;top:52px;inset-inline-end:max(20px,env(safe-area-inset-right,0px));background:var(--menu);border:1px solid var(--line);border-radius:16px;padding:6px;min-width:170px;box-shadow:0 12px 30px #0005}
+#langs button{display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;border-radius:10px;text-align:start}
+#langs button[aria-checked=true]{background:var(--chip);font-weight:700}
+:root[data-theme=light] .depth{background:linear-gradient(#bfdcf0,#e5f1fa 60%,#fff)}
+:root[data-theme=light] .slide{background:linear-gradient(var(--card),color-mix(in srgb,var(--tone) 30%,#fff))}
+:root[data-theme=light] .life .art{background:color-mix(in srgb,var(--tone) 45%,#fff)}
+:root[data-theme=light] .life h3{text-shadow:0 1px 10px #fff}
+:root[data-theme=light] .ring::before{filter:saturate(1.6) brightness(.8)}
+:root[data-theme=light] .ring h2{background-image:linear-gradient(100deg,#a8561c,#1d1d1f,#2b4a9b)}
+.slide .art{direction:ltr}
+:lang(ar) body{font-family:"IBM Plex Sans Arabic",Inter,system-ui,sans-serif}
+:lang(ar) h2,:lang(ar) h3,:lang(ar) strong,:lang(ar) #menu a{letter-spacing:0}
+:lang(ar) h2{line-height:1.35}
+:lang(ar) .stats strong{font-size:clamp(24px,6.5vw,44px)}
+.hero h1,footer div{direction:ltr}
 </style>
 
 <!-- ================= صور المنتجات =================
@@ -165,11 +184,13 @@ footer small{color:var(--mute)}
 </div>
 
 <header><div class="wrap">
-<a class="logo" href="#top" aria-label="MA STORE"><svg class="i" viewBox="0 0 24 24" style="color:#fff"><path d="M3 10v4M7.5 7v10M12 3v18M16.5 7v10M21 10v4"/></svg></a>
+<a class="logo" href="#top" aria-label="MA STORE"><svg class="i" viewBox="0 0 24 24" ><path d="M3 10v4M7.5 7v10M12 3v18M16.5 7v10M21 10v4"/></svg></a>
+<button id="lbtn" aria-label="Language" aria-haspopup="true" aria-expanded="false"></button>
+<button id="tbtn"></button>
 <button id="sbtn" aria-label="Search"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
 <button id="cbtn" aria-label="Bag"><svg class="i" viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6zM9 8V6a3 3 0 0 1 6 0v2"/></svg></button><span id="bagn"></span>
 <button id="open" aria-label="Menu"><svg class="i" viewBox="0 0 24 24"><path d="M4 9h16M4 15h16"/></svg></button>
-</div></header>
+</div><div id="langs" role="menu" hidden></div></header>
 <nav id="menu" hidden><button aria-label="Close">✕</button><a href="#story">Design</a><a href="#highlights">Highlights</a><a href="#sound">Sound</a><a href="#everyday">Everyday</a></nav>
 
 <div class="panel" id="search" role="dialog" aria-label="Search" hidden><div><div class="top">Search<button data-x aria-label="Close">✕</button></div>
@@ -209,15 +230,48 @@ footer small{color:var(--mute)}
 
 <section class="wrap"><h2>Pick your colour.</h2>
 <div class="card pick"><div class="stage" id="pstage" data-hp></div><h3>MA STORE</h3><p>Comes with a soft case and a USB-C cable.</p>
-<div class="sw" id="sw"></div><small id="cname" aria-live="polite"></small><div class="buy">$499 <button class="btn" data-buy>Buy</button></div></div>
+<div class="sw" id="sw"></div><small id="cname" aria-live="polite"></small><div class="buy"><bdi dir="ltr">$499</bdi> <button class="btn" data-buy>Buy</button></div></div>
 <div class="serv" id="serv"></div></section>
 </main>
-<footer class="wrap"><div>MA STORE</div><small>Verwandle deine Welt in Musik</small></footer>
+<footer class="wrap"><div>MA STORE</div><small>Turn your world into music</small></footer>
 <p id="toast" role="status" hidden></p>
 
 <script>
 const IMAGES={};document.querySelectorAll("#photos img").forEach(i=>{const u=i.getAttribute("src").trim();if(u)IMAGES[i.dataset.photo]=u});
 const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
+// ===== languages and theme =====
+const D={"Search": ["بحث", "Suche", "Recherche"], "Bag": ["السلة", "Warenkorb", "Panier"], "Menu": ["القائمة", "Menü", "Menu"], "Close": ["إغلاق", "Schließen", "Fermer"], "Language": ["اللغة", "Sprache", "Langue"], "Light mode": ["الوضع الأبيض", "Heller Modus", "Mode clair"], "Dark mode": ["الوضع الداكن", "Dunkler Modus", "Mode sombre"], "Design": ["التصميم", "Design", "Design"], "Highlights": ["أبرز المزايا", "Highlights", "Points forts"], "Sound": ["الصوت", "Klang", "Son"], "Everyday": ["الاستخدام اليومي", "Alltag", "Au quotidien"], "Try: sand, battery, noise": ["جرّب: بيج، بطارية، ضوضاء", "Z. B.: Sand, Akku, Lärm", "Essayez : sable, batterie, bruit"], "Search the store": ["ابحث في المتجر", "Shop durchsuchen", "Rechercher dans la boutique"], "Cart": ["السلة", "Warenkorb", "Panier"], "Your cart": ["سلتك", "Dein Warenkorb", "Votre panier"], "Buy": ["اشترِ", "Kaufen", "Acheter"], "From $499 or $41.58/mo. for 12 mo.": ["ابتداءً من ⁦$499⁩ أو ⁦$41.58⁩ شهرياً لمدة 12 شهراً.", "Ab 499 $ oder 41,58 $/Monat für 12 Monate.", "À partir de 499 $ ou 41,58 $/mois pendant 12 mois."], "Free delivery and easy returns.": ["توصيل مجاني وإرجاع سهل.", "Kostenlose Lieferung und einfache Rückgabe.", "Livraison gratuite et retours faciles."], "Turn it up by touch.": ["تحكّم بالصوت بلمسة.", "Lauter per Fingertipp.", "Montez le son du bout du doigt."], "A dial under your thumb handles volume, calls and tracks.": ["قرص تحت إبهامك يتحكم في الصوت والمكالمات والمقاطع.", "Ein Drehrad unter dem Daumen steuert Lautstärke, Anrufe und Titel.", "Une molette sous le pouce gère le volume, les appels et les titres."], "Soft where it counts.": ["نعومة حيث تحتاجها.", "Weich, wo es zählt.", "Douceur là où il faut."], "Plush knit cushions rest gently around each ear.": ["وسائد محبوكة ناعمة تحيط بكل أذن برفق.", "Flauschige Strickpolster liegen sanft um jedes Ohr.", "Des coussinets en maille moelleuse entourent délicatement chaque oreille."], "Light on top.": ["خفيفة على الرأس.", "Leicht auf dem Kopf.", "Légèreté sur la tête."], "A mesh canopy spreads the weight, so you forget it's there.": ["قوس شبكي يوزّع الوزن حتى تنسى أنك ترتديها.", "Ein Netzbügel verteilt das Gewicht, sodass du ihn vergisst.", "Un arceau en maille répartit le poids, jusqu'à vous le faire oublier."], "See what stands out.": ["اكتشف ما يميّزها.", "Das zeichnet sie aus.", "Découvrez ses atouts."], "Noise cancelling that shifts with you, from street to plane.": ["عزل ضوضاء يتكيّف معك من الشارع إلى الطائرة.", "Geräuschunterdrückung, die sich anpasst – von der Straße bis ins Flugzeug.", "Une réduction de bruit qui vous suit, de la rue à l'avion."], "Knit cushions that stay soft and cool for hours.": ["وسائد محبوكة تبقى ناعمة ومنعشة لساعات.", "Strickpolster, die stundenlang weich und kühl bleiben.", "Des coussinets en maille, doux et frais pendant des heures."], "One dial for volume, calls and tracks.": ["قرص واحد للصوت والمكالمات والمقاطع.", "Ein Drehrad für Lautstärke, Anrufe und Titel.", "Une seule molette pour le volume, les appels et les titres."], "A canopy that carries the weight.": ["قوس يحمل الوزن عنك.", "Ein Bügel, der das Gewicht trägt.", "Un arceau qui porte le poids."], "Pause": ["إيقاف مؤقت", "Pause", "Pause"], "Play": ["تشغيل", "Abspielen", "Lecture"], "Highlight 1": ["الميزة 1", "Highlight 1", "Point fort 1"], "Highlight 2": ["الميزة 2", "Highlight 2", "Point fort 2"], "Highlight 3": ["الميزة 3", "Highlight 3", "Point fort 3"], "Highlight 4": ["الميزة 4", "Highlight 4", "Point fort 4"], "Sound with real depth.": ["صوت بعمق حقيقي.", "Klang mit echter Tiefe.", "Un son d'une vraie profondeur."], "A custom driver keeps bass tight and voices clear, however loud you listen.": ["مكبّر مخصّص يمنحك جهيراً متماسكاً وأصواتاً واضحة مهما ارتفع الصوت.", "Ein eigens entwickelter Treiber hält den Bass präzise und Stimmen klar, egal wie laut.", "Un transducteur sur mesure garde des basses nettes et des voix claires, quel que soit le volume."], "Adaptive sound": ["الصوت المتكيّف", "Adaptiver Klang", "Le son adaptatif"], "listens inside the cup and tunes each song to the shape of your ear, even if you wear glasses.": ["يستمع من داخل السماعة ويضبط كل أغنية حسب شكل أذنك، حتى لو كنت ترتدي نظارة.", "misst im Inneren der Ohrmuschel und passt jeden Song an die Form deines Ohrs an, auch mit Brille.", "écoute à l'intérieur de la coque et ajuste chaque morceau à la forme de votre oreille, même avec des lunettes."], "Lossless audio": ["الصوت دون فقدان", "Verlustfreies Audio", "L'audio sans perte"], "over USB-C brings out every detail of the recording when you plug in.": ["عبر ⁦USB-C⁩ يُظهر كل تفاصيل التسجيل عند التوصيل بالكابل.", "über USB-C bringt beim Anschließen jedes Detail der Aufnahme zum Vorschein.", "en USB-C révèle chaque détail de l'enregistrement quand vous branchez le câble."], "Spatial audio": ["الصوت المكاني", "3D-Audio", "L'audio spatial"], "follows your head, so the stage stays put while you move.": ["يتتبّع حركة رأسك فيبقى المشهد الصوتي ثابتاً أثناء تحركك.", "folgt deinem Kopf, sodass die Klangbühne an ihrem Platz bleibt.", "suit les mouvements de votre tête : la scène sonore reste en place."], "Active Noise Cancellation": ["إلغاء الضوضاء النشط", "Aktive Geräuschunterdrückung", "Réduction de bruit active"], "The world,": ["العالم من حولك،", "Die Welt,", "Le monde,"], "turned down.": ["بصوت منخفض.", "leiser gedreht.", "en sourdine."], "Microphones on both cups hear the noise around you": ["ميكروفونات على الجانبين تلتقط الضوضاء من حولك", "Mikrofone an beiden Ohrmuscheln erfassen den Umgebungslärm", "Les micros des deux coques captent le bruit autour de vous"], "and cancel it before it reaches your ear. When you want the world back, one press lets it in.": ["وتلغيها قبل أن تصل إلى أذنك. وعندما تريد سماع ما حولك، تكفي ضغطة واحدة.", "und löschen ihn aus, bevor er dein Ohr erreicht. Ein Druck genügt, um die Umgebung wieder zu hören.", "et l'annulent avant qu'il n'atteigne votre oreille. Pour l'entendre à nouveau, une pression suffit."], "Listens with": ["تستمع عبر", "Hört mit", "Écoute avec"], "8 mics": ["8 ميكروفونات", "8 Mikros", "8 micros"], "that find noise and cancel it": ["ترصد الضوضاء وتلغيها", "die Lärm erkennen und ausschalten", "qui repèrent le bruit et l'annulent"], "Stays quiet for": ["هدوء يدوم", "Bleibt still für", "Silence pendant"], "20 hours": ["20 ساعة", "20 Stunden", "20 heures"], "on a single charge": ["بشحنة واحدة", "mit einer Ladung", "avec une seule charge"], "Easy from the first minute.": ["سهلة من أول دقيقة.", "Ganz einfach von Anfang an.", "Simple dès la première minute."], "Up to 20 hours of listening": ["حتى 20 ساعة من الاستماع", "Bis zu 20 Stunden Wiedergabe", "Jusqu'à 20 heures d'écoute"], "Made to fit": ["مصممة لتناسبك", "Passt einfach", "Faite pour vous"], "Listen together": ["استمعوا معاً", "Gemeinsam hören", "Écoutez à deux"], "Battery.": ["البطارية.", "Akku.", "Batterie."], "A short top-up adds hours.": ["شحن سريع يمنحك ساعات إضافية.", "Kurz laden bringt Stunden.", "Une courte recharge ajoute des heures."], "Comfort.": ["الراحة.", "Komfort.", "Confort."], "Cushions follow the shape of your head.": ["الوسائد تأخذ شكل رأسك.", "Die Polster passen sich deiner Kopfform an.", "Les coussinets épousent la forme de votre tête."], "Sharing.": ["المشاركة.", "Teilen.", "Partage."], "Pair two sets to one phone.": ["اربط سماعتين بهاتف واحد.", "Kopple zwei Kopfhörer mit einem Handy.", "Associez deux casques à un seul téléphone."], "Previous": ["السابق", "Zurück", "Précédent"], "Next": ["التالي", "Weiter", "Suivant"], "Pick your colour.": ["اختر لونك.", "Wähle deine Farbe.", "Choisissez votre couleur."], "Comes with a soft case and a USB-C cable.": ["تأتي مع حقيبة ناعمة وكابل ⁦USB-C⁩.", "Mit weichem Etui und USB-C-Kabel.", "Livré avec un étui souple et un câble USB-C."], "Lilac": ["بنفسجي", "Flieder", "Lilas"], "Graphite": ["رمادي غامق", "Graphit", "Graphite"], "Sand": ["بيج", "Sand", "Sable"], "Mist": ["أزرق فاتح", "Nebelblau", "Bleu brume"], "Apricot": ["مشمشي", "Apricot", "Abricot"], "Free delivery": ["توصيل مجاني", "Kostenlose Lieferung", "Livraison gratuite"], "At your door in two to four days.": ["يصلك إلى الباب خلال يومين إلى أربعة أيام.", "In zwei bis vier Tagen an deiner Tür.", "Chez vous en deux à quatre jours."], "Easy returns": ["إرجاع سهل", "Einfache Rückgabe", "Retours faciles"], "Send it back if it isn't for you.": ["أعدها إن لم تناسبك.", "Schick ihn zurück, wenn er nicht passt.", "Renvoyez-le s'il ne vous convient pas."], "Pay over time": ["ادفع بالتقسيط", "In Raten zahlen", "Paiement échelonné"], "Split the price into monthly payments.": ["قسّم السعر على دفعات شهرية.", "Teile den Preis in Monatsraten auf.", "Répartissez le prix en mensualités."], "Trade in": ["استبدال القديم", "Inzahlungnahme", "Reprise"], "Get credit for your old pair.": ["احصل على رصيد مقابل سماعتك القديمة.", "Erhalte Guthaben für deinen alten Kopfhörer.", "Obtenez un avoir pour votre ancien casque."], "Turn your world into music": ["حوّل عالمك إلى موسيقى", "Verwandle deine Welt in Musik", "Transformez votre monde en musique"], "MA STORE headphones": ["سماعات MA STORE", "MA STORE Kopfhörer", "Casque MA STORE"], "{c} added to cart": ["تمت إضافة {c} إلى السلة", "{c} in den Warenkorb gelegt", "{c} ajouté au panier"], "Decrease": ["إنقاص", "Weniger", "Diminuer"], "Increase": ["زيادة", "Mehr", "Augmenter"], "Remove": ["حذف", "Entfernen", "Supprimer"], "Total": ["المجموع", "Gesamt", "Total"], "Online payment is not set up yet.": ["الدفع الإلكتروني غير مفعّل بعد.", "Online-Zahlung ist noch nicht eingerichtet.", "Le paiement en ligne n'est pas encore activé."], "Your cart is empty. Pick a colour and press Buy.": ["سلتك فارغة. اختر لوناً واضغط «اشترِ».", "Dein Warenkorb ist leer. Wähle eine Farbe und tippe auf „Kaufen“.", "Votre panier est vide. Choisissez une couleur et appuyez sur « Acheter »."], "No results. Try a colour or \"battery\".": ["لا نتائج. جرّب اسم لون أو «بطارية».", "Keine Treffer. Versuch eine Farbe oder „Akku“.", "Aucun résultat. Essayez une couleur ou « batterie »."], "Colour": ["لون", "Farbe", "Couleur"], "Feature": ["ميزة", "Funktion", "Fonction"], "Section": ["قسم", "Abschnitt", "Rubrique"], "Shop": ["المتجر", "Shop", "Boutique"], "Service": ["خدمة", "Service", "Service"], "Lilac headphones": ["سماعة بنفسجية", "Kopfhörer Flieder", "Casque lilas"], "Graphite headphones": ["سماعة رمادية غامقة", "Kopfhörer Graphit", "Casque graphite"], "Sand headphones": ["سماعة بيج", "Kopfhörer Sand", "Casque sable"], "Mist headphones": ["سماعة زرقاء فاتحة", "Kopfhörer Nebelblau", "Casque bleu brume"], "Apricot headphones": ["سماعة مشمشية", "Kopfhörer Apricot", "Casque abricot"], "Active noise cancellation": ["إلغاء الضوضاء النشط", "Aktive Geräuschunterdrückung", "Réduction de bruit active"], "Sound quality": ["جودة الصوت", "Klangqualität", "Qualité sonore"], "Battery and comfort": ["البطارية والراحة", "Akku und Komfort", "Batterie et confort"], "Price and colours": ["السعر والألوان", "Preis und Farben", "Prix et couleurs"], "Delivery and returns": ["التوصيل والإرجاع", "Lieferung und Rückgabe", "Livraison et retours"]};
+const svgf=b=>`<svg class="flag" viewBox="0 0 30 20" aria-hidden="true">${b}</svg>`;
+const LANGS={
+ar:["العربية",svgf('<path fill="#fff" d="M0 0h30v20H0z"/><path fill="#063" d="M0 0h15v20H0z"/><path fill="#d21034" d="M18.8 6.8a5 5 0 1 0 0 6.400 4 4 0 1 1 0-6.400z"/><path fill="#d21034" d="m14.2 10 4.6-1.5-2.8 3.9V7.600l2.800 3.900z"/>')],
+de:["Deutsch",svgf('<path d="M0 0h30v20H0z"/><path fill="#d00" d="M0 6.67h30V20H0z"/><path fill="#ffce00" d="M0 13.33h30V20H0z"/>')],
+en:["English",svgf('<path fill="#012169" d="M0 0h30v20H0z"/><path stroke="#fff" stroke-width="4" d="m0 0 30 20M30 0 0 20"/><path stroke="#c8102e" stroke-width="1.6" d="m0 0 30 20M30 0 0 20"/><path stroke="#fff" stroke-width="6.6" d="M15 0v20M0 10h30"/><path stroke="#c8102e" stroke-width="4" d="M15 0v20M0 10h30"/>')],
+fr:["Français",svgf('<path fill="#fff" d="M0 0h30v20H0z"/><path fill="#002654" d="M0 0h10v20H0z"/><path fill="#ce1126" d="M20 0h10v20H20z"/>')]};
+const load=k=>{try{return localStorage.getItem(k)}catch(e){return null}},save=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+let lang=load("lang");if(!LANGS[lang])lang="en";
+const tr=k=>lang=="en"||!D[k]?k:D[k][["ar","de","fr"].indexOf(lang)];
+const orig=new WeakMap(),ATTRS=["aria-label","placeholder","alt"];
+function translate(root=document.body){
+const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let t;
+while(t=w.nextNode()){if(t.parentElement.closest("script,style,#langs"))continue;
+let o=orig.get(t);if(!o){const k=t.nodeValue.trim(),c=k.replace(/^· /,"");if(!D[c])continue;o=[t.nodeValue,c];orig.set(t,o)}
+t.nodeValue=o[0].replace(o[1],()=>tr(o[1]))}
+[root,...root.querySelectorAll("*")].forEach(e=>ATTRS.forEach(a=>{let o=orig.get(e)||{};const v=o[a]||e.getAttribute(a);if(!v||!D[v])return;o[a]=v;orig.set(e,o);e.setAttribute(a,tr(v))}))}
+const lbtn=document.querySelector("#lbtn"),langs=document.querySelector("#langs"),tbtn=document.querySelector("#tbtn");
+langs.innerHTML=Object.entries(LANGS).map(([k,[name,flag]])=>`<button role="menuitemradio" data-l="${k}" lang="${k}">${flag}<span>${name}</span></button>`).join("");
+const openLangs=o=>{langs.hidden=!o;lbtn.setAttribute("aria-expanded",o)};
+function setLang(l){lang=l;save("lang",l);const h=document.documentElement;h.lang=l;h.dir=l=="ar"?"rtl":"ltr";
+lbtn.innerHTML=LANGS[l][1]+"<span aria-hidden='true'>▾</span>";
+[...langs.children].forEach(b=>b.setAttribute("aria-checked",b.dataset.l==l));translate()}
+lbtn.onclick=e=>{e.stopPropagation();openLangs(langs.hidden)};
+langs.onclick=e=>{const b=e.target.closest("[data-l]");if(b){setLang(b.dataset.l);openLangs(false)}};
+addEventListener("click",e=>{if(!langs.contains(e.target))openLangs(false)});
+addEventListener("keydown",e=>{if(e.key=="Escape")openLangs(false)});
+let theme=load("theme")=="light"?"light":"dark";
+function setTheme(m){theme=m;save("theme",m);document.documentElement.dataset.theme=m;
+const label=m=="dark"?"Light mode":"Dark mode",o=orig.get(tbtn)||{};o["aria-label"]=label;orig.set(tbtn,o);tbtn.setAttribute("aria-label",tr(label));
+tbtn.innerHTML=`<svg class="i" viewBox="0 0 24 24">${m=="dark"?'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.500 17.500 5 19"/>':'<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/>'}</svg>`}
+tbtn.onclick=()=>setTheme(theme=="dark"?"light":"dark");
 // [name, light, base, dark]
 const C=[["Lilac","#e6dff4","#a99fc4","#403857"],["Graphite","#8a919d","#343942","#0b0d11"],["Sand","#fbf2e3","#d3c2a8","#5e5140"],["Mist","#d9ecf2","#8aadb9","#2c454f"],["Apricot","#ffd9c4","#e29c7c","#6b3826"]];
 let n=0;
@@ -235,9 +289,10 @@ return `<span class="ph" data-col="${i}" data-slot="${slot||""}"><img alt="MA ST
 <path d="M125 85C165 20 255 20 295 85" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="24" stroke-dasharray="1.5 5"/>
 <path d="M92 165v52M328 165v52" stroke="#c9ccd2" stroke-width="7" stroke-linecap="round"/>
 ${cup(108,9,1)}${cup(312,-9,-1)}</svg></span>`}
-function apply(){$$(".ph").forEach(h=>{const u=IMAGES[h.dataset.slot]||IMAGES["c"+h.dataset.col],im=h.firstElementChild,svg=h.lastElementChild;
+const BAD=new Set();
+function apply(){$$(".ph").forEach(h=>{const u=[IMAGES[h.dataset.slot],IMAGES["c"+h.dataset.col]].find(x=>x&&!BAD.has(x)),im=h.firstElementChild,svg=h.lastElementChild;
 h.classList.toggle("own",!!u);
-if(u){if(im.getAttribute("src")!==u){im.onerror=()=>{im.hidden=true;svg.style.display="";h.classList.remove("own")};im.src=u}im.hidden=false;svg.style.display="none"}
+if(u){if(im.getAttribute("src")!==u){im.onerror=()=>{BAD.add(u);im.hidden=true;svg.style.display="";h.classList.remove("own")};im.src=u}im.hidden=false;svg.style.display="none"}
 else{im.hidden=true;svg.style.display=""}})}
 function paint(el,i){$$("stop",el).forEach(s=>s.style.stopColor=C[i][s.dataset.k]);$$(".ph",el).forEach(h=>h.dataset.col=i);apply()}
 $$("[data-hp]").forEach(e=>e.innerHTML=hp(1));
@@ -246,8 +301,9 @@ const H=[["Noise cancelling that shifts with you, from street to plane.",1,"#1a1
 $("#hl").innerHTML=H.map(([t,c,tone,m],j)=>`<div class="slide" style="--tone:${tone};--m:${m}"><div class="art">${hp(c,"h"+j)}</div><p>${t}</p></div>`).join("");
 const L=[["Up to 20 hours of listening",3,"#5d86a5","Battery.","A short top-up adds hours."],["Made to fit",4,"#c98562","Comfort.","Cushions follow the shape of your head."],["Listen together",0,"#6c5f8c","Sharing.","Pair two sets to one phone."]];
 $("#life").innerHTML=L.map(([h,c,tone,a,t],j)=>`<div><div class="art" style="--tone:${tone}"><h3>${h}</h3>${hp(c,"l"+j)}</div><p><b>${a}</b> ${t}</p></div>`).join("");
-const go=(t,i)=>{const c=t.children[i];t.scrollTo({left:c.offsetLeft-t.offsetLeft-(t.clientWidth-c.clientWidth)/2,behavior:"smooth"})};
-const near=t=>{const m=t.scrollLeft+t.clientWidth/2;let best=0,dist=1e9;[...t.children].forEach((c,i)=>{const d=Math.abs(c.offsetLeft-t.offsetLeft+c.clientWidth/2-m);if(d<dist){dist=d;best=i}});return best};
+const mid=e=>{const r=e.getBoundingClientRect();return r.left+r.width/2};
+const go=(t,i)=>t.scrollBy({left:mid(t.children[i])-mid(t),behavior:"smooth"});
+const near=t=>{const d=[...t.children].map(c=>Math.abs(mid(c)-mid(t)));return d.indexOf(Math.min(...d))};
 $$(".arrows button").forEach(b=>b.onclick=()=>{const t=$("#life");go(t,Math.max(0,Math.min(2,near(t)+ +b.dataset.d)))});
 
 // autoplay highlights
@@ -257,7 +313,7 @@ dots.style.cssText="display:flex";
 dots.innerHTML=H.map((_,i)=>`<button aria-label="Highlight ${i+1}"></button>`).join("");
 function mark(i){cur=i;p=0;[...dots.children].forEach((d,j)=>{d.setAttribute("aria-current",j==i);d.style.setProperty("--p","0%")})}
 [...dots.children].forEach((d,i)=>d.onclick=()=>{mark(i);go(hl,i)});
-const icon=()=>{play.innerHTML=playing?"❚❚":"▶";play.setAttribute("aria-label",playing?"Pause":"Play")};
+const icon=()=>{play.innerHTML=playing?"❚❚":"▶";const k=playing?"Pause":"Play";orig.set(play,{"aria-label":k});play.setAttribute("aria-label",tr(k))};
 play.onclick=()=>{playing=!playing;icon()};
 let lock=0;hl.addEventListener("touchstart",()=>lock=0,{passive:true});
 hl.addEventListener("scroll",()=>{if(Date.now()<lock)return;const i=near(hl);if(i!=cur)mark(i)},{passive:true});
@@ -275,7 +331,7 @@ addEventListener("scroll",onScroll,{passive:true});onScroll();
 
 $(".eq").innerHTML=Array.from({length:29},(_,i)=>`<i style="--h:${30+Math.abs(Math.sin(i*.55))*150}px;animation-delay:${-i*.13}s"></i>`).join("");
 let color=1;const sw=$("#sw");sw.innerHTML=C.map(c=>`<button style="--s:${c[2]}" aria-label="${c[0]}"></button>`).join("");
-function pick(i){color=i;paint($("#pstage"),i);$("#cname").textContent=C[i][0];[...sw.children].forEach((b,j)=>b.setAttribute("aria-pressed",i==j))}
+function pick(i){color=i;paint($("#pstage"),i);$("#cname").textContent=tr(C[i][0]);[...sw.children].forEach((b,j)=>b.setAttribute("aria-pressed",i==j))}
 [...sw.children].forEach((b,i)=>b.onclick=()=>pick(i));pick(1);
 $("#serv").innerHTML=[["Free delivery","At your door in two to four days.","M2 6h11v11H2zM13 10h5l3 4v3h-8M6 19a2 2 0 1 0 .1 0M17 19a2 2 0 1 0 .1 0"],["Easy returns","Send it back if it isn't for you.","M9 6 4 11l5 5M4 11h10a6 6 0 0 1 0 12"],["Pay over time","Split the price into monthly payments.","M2 6h20v13H2zM2 10h20"],["Trade in","Get credit for your old pair.","M4 9a8 8 0 0 1 14-3l2 2M20 3v5h-5M20 15a8 8 0 0 1-14 3l-2-2M4 21v-5h5"]].map(([h,t,d])=>`<div class="card"><svg class="i" viewBox="0 0 24 24"><path d="${d}"/></svg><h3>${h}</h3><p>${t}</p></div>`).join("");
 
@@ -288,11 +344,11 @@ try{const v=JSON.parse(localStorage.getItem("cart"))||{};for(const k in v)if(C[k
 function draw(){
 const ks=Object.keys(cart),count=ks.reduce((t,k)=>t+cart[k],0);
 $("#bagn").textContent=count||"";
-$("#items").innerHTML=count?ks.map(k=>`<div class="item"><div class="th">${hp(+k)}</div><div class="info"><b>MA STORE</b> · ${C[k][0]}<br>$${PRICE*cart[k]}<div class="qty"><button data-k="${k}" data-q="-1" aria-label="Decrease">−</button><span>${cart[k]}</span><button data-k="${k}" data-q="1" aria-label="Increase">+</button><button class="rm" data-k="${k}" data-q="0">Remove</button></div></div></div>`).join("")+`<div class="total"><span>Total</span><span>$${count*PRICE}</span></div><p style="color:var(--mute)">Online payment is not set up yet.</p>`:`<p style="color:var(--mute)">Your cart is empty. Pick a colour and press Buy.</p>`;
-apply();
+$("#items").innerHTML=count?ks.map(k=>`<div class="item"><div class="th">${hp(+k)}</div><div class="info"><b>MA STORE</b> · <span>${C[k][0]}</span><br><bdi dir="ltr">$${PRICE*cart[k]}</bdi><div class="qty"><button data-k="${k}" data-q="-1" aria-label="Decrease">−</button><span>${cart[k]}</span><button data-k="${k}" data-q="1" aria-label="Increase">+</button><button class="rm" data-k="${k}" data-q="0">Remove</button></div></div></div>`).join("")+`<div class="total"><span>Total</span><bdi dir="ltr">$${count*PRICE}</bdi></div><p style="color:var(--mute)">Online payment is not set up yet.</p>`:`<p style="color:var(--mute)">Your cart is empty. Pick a colour and press Buy.</p>`;
+apply();translate($("#cart"));
 try{localStorage.setItem("cart",JSON.stringify(cart))}catch(e){}}
 $("#items").onclick=e=>{const b=e.target.closest("[data-q]");if(!b)return;const k=b.dataset.k,q=+b.dataset.q;cart[k]=q?cart[k]+q:0;if(cart[k]<1)delete cart[k];draw()};
-$$("[data-buy]").forEach(b=>b.onclick=()=>{const i=b.closest(".pick")?color:1;cart[i]=(cart[i]||0)+1;draw();toast(C[i][0]+" added to cart")});
+$$("[data-buy]").forEach(b=>b.onclick=()=>{const i=b.closest(".pick")?color:1;cart[i]=(cart[i]||0)+1;draw();toast(tr("{c} added to cart").replace("{c}",tr(C[i][0])))});
 draw();
 
 // search: [title, type, extra words, section or colour index]
@@ -300,8 +356,8 @@ const X=[...C.map((c,i)=>[c[0]+" headphones","Colour","color colour لون سم�
 ["Active noise cancellation","Feature","anc quiet mics ضوضاء عزل",".anc"],["Sound quality","Feature","audio lossless spatial adaptive bass صوت","#sound"],
 ["Highlights","Section","cushions dial canopy comfort مميزات","#highlights"],["Battery and comfort","Feature","hours charge sharing بطارية شحن","#everyday"],
 ["Price and colours","Shop","buy cost سعر شراء الوان","#sw"],["Delivery and returns","Service","shipping pay trade توصيل ارجاع دفع","#serv"]];
-function find(){const q=$("#q").value.trim().toLowerCase(),r=X.filter(x=>(x[0]+" "+x[1]+" "+x[2]).toLowerCase().includes(q));
-$("#results").innerHTML=r.length?r.map(x=>`<button class="res" data-n="${X.indexOf(x)}"><i style="${typeof x[3]=="number"?"--s:"+C[x[3]][2]:""}"></i>${x[0]}<small>${x[1]}</small></button>`).join(""):`<p style="padding:20px 4px;color:var(--mute)">No results. Try a colour or "battery".</p>`}
+function find(){const q=$("#q").value.trim().toLowerCase(),r=X.filter(x=>(x[0]+" "+x[1]+" "+x[2]+" "+tr(x[0])+" "+tr(x[1])).toLowerCase().includes(q));
+$("#results").innerHTML=r.length?r.map(x=>`<button class="res" data-n="${X.indexOf(x)}"><i style="${typeof x[3]=="number"?"--s:"+C[x[3]][2]:""}"></i>${x[0]}<small>${x[1]}</small></button>`).join(""):`<p style="padding:20px 4px;color:var(--mute)">No results. Try a colour or "battery".</p>`;translate($("#results"))}
 $("#q").oninput=find;
 $("#results").onclick=e=>{const b=e.target.closest("[data-n]");if(!b)return;const t=X[b.dataset.n][3];shut();
 if(typeof t=="number")pick(t);$(typeof t=="number"?"#pstage":t).scrollIntoView({behavior:"smooth",block:"center"})};
@@ -314,7 +370,5 @@ addEventListener("keydown",e=>{if(e.key=="Escape")shut()});
 const menu=$("#menu");$("#open").onclick=()=>menu.hidden=false;
 $$("button,a",menu).forEach(e=>e.addEventListener("click",()=>menu.hidden=true));
 addEventListener("keydown",e=>{if(e.key=="Escape")menu.hidden=true});
-apply();
-
-apply();
+setTheme(theme);setLang(lang);icon();apply();
 </script>
