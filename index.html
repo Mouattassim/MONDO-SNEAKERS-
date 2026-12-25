@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>body{margin:0}[hidden]{display:none!important}</style>
 <title>MA STORE</title>
-<meta name="claude:search" content="A dark product landing page for MA STORE wireless headphones, with scroll-driven colour changes, auto-playing highlights, a noise cancellation ring and a colour picker.">
+<meta name="claude:search" content="A dark product landing page for MA STORE featuring Crocs shoes: comfort, layers and easy walking, with highlights and a colour picker.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
 <style>
@@ -58,18 +58,18 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stro
 #dots button[aria-current=true]::after{content:"";display:block;height:100%;background:var(--fg);width:var(--p,0%)}
 .depth{background:linear-gradient(#5b86a6,#1d3446 60%,#000);text-align:center}
 .depth>.wrap>p{font-weight:600;font-size:20px;margin-top:14px}
-.eq{display:flex;align-items:center;justify-content:center;gap:5px;height:220px;margin-top:30px}
-.eq i{width:6px;border-radius:9px;background:var(--fg);height:var(--h);animation:eq 1.4s ease-in-out infinite alternate}
-@keyframes eq{to{transform:scaleY(.25)}}
+.eq{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;height:220px;margin-top:30px}
+.eq i{height:34px;border-radius:99px;background:var(--fg);animation:eq 2s ease-in-out infinite alternate}
+@keyframes eq{to{transform:translateY(-6px)}}
 .feat{margin-top:52px;color:var(--mute);font-weight:600;font-size:18px}
 .feat svg{width:46px;height:46px;color:var(--fg);display:block;margin-bottom:18px}
 b,.feat b{color:var(--fg)}
 .anc{text-align:center}
 .ring{position:relative;aspect-ratio:1;max-width:520px;margin:auto;display:grid;place-items:center}
-.ring::before{content:"";position:absolute;inset:6%;border-radius:50%;background:repeating-conic-gradient(#fff0 0 2deg,#fff6 2.4deg,#fff0 3deg),conic-gradient(#ffb066,#fff,#7fb2ff,#1a2a55,#ffb066);-webkit-mask:radial-gradient(closest-side,transparent 86%,#000 88%,#0000 100%);mask:radial-gradient(closest-side,transparent 86%,#000 88%,#0000 100%);animation:spin 18s linear infinite}
-.ring::after{content:"";position:absolute;inset:11%;border-radius:50%;box-shadow:0 0 6px 2px #ffd9b0,0 0 44px 6px #5c8dff99}
+.ring::before{content:"";position:absolute;inset:6%;border-radius:50%;background:repeating-conic-gradient(#fff0 0 2deg,#fff6 2.4deg,#fff0 3deg),conic-gradient(#ff3b3b,#fff,#7fb2ff,#1a2a55,#ff3b3b);-webkit-mask:radial-gradient(closest-side,transparent 86%,#000 88%,#0000 100%);mask:radial-gradient(closest-side,transparent 86%,#000 88%,#0000 100%);animation:spin 18s linear infinite}
+.ring::after{content:"";position:absolute;inset:11%;border-radius:50%;box-shadow:0 0 6px 2px #ffb0b0,0 0 44px 6px #5c8dff99}
 @keyframes spin{to{transform:rotate(1turn)}}
-.ring h2{font-size:clamp(30px,8vw,48px);background:linear-gradient(100deg,#ffd9a8,#fff,#b7ccff);-webkit-background-clip:text;background-clip:text;color:transparent;margin-top:6px}
+.ring h2{font-size:clamp(30px,8vw,48px);background:linear-gradient(100deg,#ff9a9a,#fff,#b7ccff);-webkit-background-clip:text;background-clip:text;color:transparent;margin-top:6px}
 .ring span{font-weight:600;font-size:18px}
 .anc .lead{text-align:start;color:var(--mute);font-weight:600;font-size:18px;margin-top:24px}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:24px;text-align:start;margin-top:44px;color:var(--mute);font-weight:600}
@@ -129,7 +129,7 @@ header .wrap{gap:18px}
 :root[data-theme=light] .life .art{background:color-mix(in srgb,var(--tone) 45%,#fff)}
 :root[data-theme=light] .life h3{text-shadow:0 1px 10px #fff}
 :root[data-theme=light] .ring::before{filter:saturate(1.6) brightness(.8)}
-:root[data-theme=light] .ring h2{background-image:linear-gradient(100deg,#a8561c,#1d1d1f,#2b4a9b)}
+:root[data-theme=light] .ring h2{background-image:linear-gradient(100deg,#b3121d,#1d1d1f,#2b4a9b)}
 .slide .art{direction:ltr}
 :lang(ar) body{font-family:"IBM Plex Sans Arabic",Inter,system-ui,sans-serif}
 :lang(ar) h2,:lang(ar) h3,:lang(ar) strong,:lang(ar) #menu a{letter-spacing:0}
@@ -145,42 +145,38 @@ header .wrap{gap:18px}
      ================================================ -->
 <div id="photos" hidden>
 
-<!-- 1) السماعة: بنفسجي -->
-<img data-photo="c0" src="Purple.png" alt="">
+<!-- 1) الحذاء: بنفسجي -->
+<img data-photo="c0" src="crocs-lilac.png" alt="">
 
-<!-- 2) السماعة: رمادي غامق (الصورة الرئيسية) -->
-<img data-photo="c1" src="Black.png" alt="">
+<!-- 2) الحذاء: رمادي غامق (الصورة الرئيسية) -->
+<img data-photo="c1" src="crocs-graphite.png" alt="">
 
-<!-- 3) السماعة: بيج -->
-<img data-photo="c2" src="Grey.png" alt="">
+<!-- 3) الحذاء: بيج -->
+<img data-photo="c2" src="crocs-sand.png" alt="">
 
-<!-- 4) السماعة: أزرق فاتح -->
-<img data-photo="c3" src="Blue.png" alt="">
+<!-- 4) الحذاء: أزرق فاتح -->
+<img data-photo="c3" src="crocs-blue.png" alt="">
 
-<!-- 5) السماعة: مشمشي -->
-<img data-photo="c4" src="Orange.png" alt="">
+<!-- 5) الحذاء: مشمشي -->
+<img data-photo="c4" src="crocs-red.png" alt="">
 
-<!-- 6) بطاقة المميزات 1 -->
-<img data-photo="h0" src="" alt="">
+</div>
 
-<!-- 7) بطاقة المميزات 2 -->
-<img data-photo="h1" src="" alt="">
+<!-- ====== صور بطاقات "اكتشف ما يميّزها" ======
+     غيّر ما بين "" بعد src باسم صورتك أو رابطها -->
+<div id="highlight-photos" hidden>
+<img data-photo="h0" src="highlight-1.png" alt=""><!-- البطاقة 1: الراحة من البيت إلى الشارع -->
+<img data-photo="h1" src="highlight-2.png" alt=""><!-- البطاقة 2: الرغوة الناعمة -->
+<img data-photo="h2" src="highlight-3.png" alt=""><!-- البطاقة 3: سهل الغسل -->
+<img data-photo="h3" src="highlight-4.png" alt=""><!-- البطاقة 4: مساحة للأصابع -->
+</div>
 
-<!-- 8) بطاقة المميزات 3 -->
-<img data-photo="h2" src="" alt="">
-
-<!-- 9) بطاقة المميزات 4 -->
-<img data-photo="h3" src="" alt="">
-
-<!-- 10) بطاقة الحياة اليومية 1 -->
-<img data-photo="l0" src="" alt="">
-
-<!-- 11) بطاقة الحياة اليومية 2 -->
-<img data-photo="l1" src="" alt="">
-
-<!-- 12) بطاقة الحياة اليومية 3 -->
-<img data-photo="l2" src="" alt="">
-
+<!-- ====== صور بطاقات القسم السفلي ======
+     غيّر ما بين "" بعد src باسم صورتك أو رابطها -->
+<div id="life-photos" hidden>
+<img data-photo="l0" src="card-1.png" alt=""><!-- البطاقة 1: المشي -->
+<img data-photo="l1" src="card-2.png" alt=""><!-- البطاقة 2: الراحة -->
+<img data-photo="l2" src="card-3.png" alt=""><!-- البطاقة 3: العائلة -->
 </div>
 
 <header><div class="wrap">
@@ -191,56 +187,56 @@ header .wrap{gap:18px}
 <button id="cbtn" aria-label="Bag"><svg class="i" viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6zM9 8V6a3 3 0 0 1 6 0v2"/></svg></button><span id="bagn"></span>
 <button id="open" aria-label="Menu"><svg class="i" viewBox="0 0 24 24"><path d="M4 9h16M4 15h16"/></svg></button>
 </div><div id="langs" role="menu" hidden></div></header>
-<nav id="menu" hidden><button aria-label="Close">✕</button><a href="#story">Design</a><a href="#highlights">Highlights</a><a href="#sound">Sound</a><a href="#everyday">Everyday</a></nav>
+<nav id="menu" hidden><button aria-label="Close">✕</button><a href="#story">Design</a><a href="#highlights">Highlights</a><a href="#sound">Layers</a><a href="#everyday">Everyday</a></nav>
 
 <div class="panel" id="search" role="dialog" aria-label="Search" hidden><div><div class="top">Search<button data-x aria-label="Close">✕</button></div>
-<input id="q" type="search" placeholder="Try: sand, battery, noise" aria-label="Search the store" autocomplete="off"><div id="results"></div></div></div>
+<input id="q" type="search" placeholder="Try: red, comfort, layers" aria-label="Search the store" autocomplete="off"><div id="results"></div></div></div>
 <div class="panel" id="cart" role="dialog" aria-label="Cart" hidden><div><div class="top">Your cart<button data-x aria-label="Close">✕</button></div><div id="items"></div></div></div>
 
 <main id="top">
 <section class="hero wrap"><h1>MA STORE</h1>
 <div class="stage"><div data-hp></div><div class="refl" aria-hidden="true"><div data-hp></div></div></div>
-<button class="btn" data-buy>Buy</button><p>From $499 or $41.58/mo. for 12 mo.<br>Free delivery and easy returns.</p></section>
+<button class="btn" data-buy>Buy</button><p>From $49.99.<br>Free delivery and easy returns.</p></section>
 
 <section id="story" class="wrap">
 <div class="pin"><div id="roll" data-hp></div></div>
-<div class="step" data-c="4"><h2>Turn it up by touch.</h2><p>A dial under your thumb handles volume, calls and tracks.</p></div>
-<div class="step" data-c="0"><h2>Soft where it counts.</h2><p>Plush knit cushions rest gently around each ear.</p></div>
-<div class="step" data-c="3"><h2>Light on top.</h2><p>A mesh canopy spreads the weight, so you forget it's there.</p></div>
+<div class="step" data-c="4"><h2>Slip in and go.</h2><p>No laces: your Crocs are on in a second.</p></div>
+<div class="step" data-c="0"><h2>Soft under your feet.</h2><p>Croslite foam cushions your heel and arch.</p></div>
+<div class="step" data-c="3"><h2>Light on every step.</h2><p>A light shoe that lets you walk at ease.</p></div>
 </section>
 
 <section id="highlights"><div class="wrap"><h2>See what stands out.</h2>
 <div class="track" id="hl"></div>
 <div class="ctl"><button id="play" aria-label="Pause"></button><div id="dots"></div></div></div></section>
 
-<section id="sound" class="depth"><div class="wrap"><h2>Sound with real depth.</h2><p>A custom driver keeps bass tight and voices clear, however loud you listen.</p>
+<section id="sound" class="depth"><div class="wrap"><h2>Layers of comfort.</h2><p>Each layer has one job: hold, cushion and grip.</p>
 <div class="eq" aria-hidden="true"></div></div></section>
 <section class="wrap" style="padding-top:0">
-<div class="feat"><svg class="i" viewBox="0 0 24 24"><path d="M2 12h4l3-8 6 16 3-8h4"/></svg><b>Adaptive sound</b> listens inside the cup and tunes each song to the shape of your ear, even if you wear glasses.</div>
-<div class="feat"><svg class="i" viewBox="0 0 24 24"><path d="M3 7q3-3 6 0t6 0 6 0M3 12q3-3 6 0t6 0 6 0M3 17q3-3 6 0t6 0 6 0"/></svg><b>Lossless audio</b> over USB-C brings out every detail of the recording when you plug in.</div>
-<div class="feat"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><path d="M7.5 7.5a6 6 0 0 0 0 9M16.5 7.5a6 6 0 0 1 0 9M4.5 5a10 10 0 0 0 0 14M19.5 5a10 10 0 0 1 0 14"/></svg><b>Spatial audio</b> follows your head, so the stage stays put while you move.</div></section>
+<div class="feat"><svg class="i" viewBox="0 0 24 24"><path d="M2 12h4l3-8 6 16 3-8h4"/></svg><b>The upper</b> holds your foot gently and leaves it room to breathe.</div>
+<div class="feat"><svg class="i" viewBox="0 0 24 24"><path d="M3 7q3-3 6 0t6 0 6 0M3 12q3-3 6 0t6 0 6 0M3 17q3-3 6 0t6 0 6 0"/></svg><b>The footbed</b> is where your foot rests, softening each step.</div>
+<div class="feat"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><path d="M7.5 7.5a6 6 0 0 0 0 9M16.5 7.5a6 6 0 0 1 0 9M4.5 5a10 10 0 0 0 0 14M19.5 5a10 10 0 0 1 0 14"/></svg><b>The outsole</b> meets the ground and helps you walk steadily.</div></section>
 
-<section class="anc wrap"><div class="ring"><div><span>Active Noise Cancellation</span><h2>The world,<br>turned down.</h2></div></div>
-<p class="lead"><b>Microphones on both cups hear the noise around you</b> and cancel it before it reaches your ear. When you want the world back, one press lets it in.</p>
-<div class="stats"><div>Listens with<strong>8 mics</strong>that find noise and cancel it</div><div>Stays quiet for<strong>20 hours</strong>on a single charge</div></div></section>
+<section class="anc wrap"><div class="ring"><div><span>Walking comfort</span><h2>Every step,<br>made easier.</h2></div></div>
+<p class="lead"><b>Soft foam meets your foot at every step</b> and keeps walking pleasant. Pick your usual size and enjoy the roomy fit.</p>
+<div class="stats"><div>Built in<strong>3 layers</strong>that work together</div><div>Goes on in<strong>1 step</strong>with no laces</div></div></section>
 
 <section id="everyday"><div class="wrap"><h2 style="text-align:center">Easy from the first minute.</h2>
 <div class="track life" id="life"></div>
 <div class="arrows"><button data-d="-1" aria-label="Previous">‹</button><button data-d="1" aria-label="Next">›</button></div></div></section>
 
 <section class="wrap"><h2>Pick your colour.</h2>
-<div class="card pick"><div class="stage" id="pstage" data-hp></div><h3>MA STORE</h3><p>Comes with a soft case and a USB-C cable.</p>
-<div class="sw" id="sw"></div><small id="cname" aria-live="polite"></small><div class="buy"><bdi dir="ltr">$499</bdi> <button class="btn" data-buy>Buy</button></div></div>
+<div class="card pick"><div class="stage" id="pstage" data-hp></div><h3>MA STORE</h3><p>Soft, light and easy to clean.</p>
+<div class="sw" id="sw"></div><small id="cname" aria-live="polite"></small><div class="buy"><bdi dir="ltr">$49.99</bdi> <button class="btn" data-buy>Buy</button></div></div>
 <div class="serv" id="serv"></div></section>
 </main>
-<footer class="wrap"><div>MA STORE</div><small>Turn your world into music</small></footer>
+<footer class="wrap"><div>MA STORE</div><small>Walk in comfort</small></footer>
 <p id="toast" role="status" hidden></p>
 
 <script>
-const IMAGES={};document.querySelectorAll("#photos img").forEach(i=>{const u=i.getAttribute("src").trim();if(u)IMAGES[i.dataset.photo]=u});
+const IMAGES={};document.querySelectorAll("#photos img,#highlight-photos img,#life-photos img").forEach(i=>{const u=i.getAttribute("src").trim();if(u)IMAGES[i.dataset.photo]=u});
 const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
 // ===== languages and theme =====
-const D={"Search": ["بحث", "Suche", "Recherche"], "Bag": ["السلة", "Warenkorb", "Panier"], "Menu": ["القائمة", "Menü", "Menu"], "Close": ["إغلاق", "Schließen", "Fermer"], "Language": ["اللغة", "Sprache", "Langue"], "Light mode": ["الوضع الأبيض", "Heller Modus", "Mode clair"], "Dark mode": ["الوضع الداكن", "Dunkler Modus", "Mode sombre"], "Design": ["التصميم", "Design", "Design"], "Highlights": ["أبرز المزايا", "Highlights", "Points forts"], "Sound": ["الصوت", "Klang", "Son"], "Everyday": ["الاستخدام اليومي", "Alltag", "Au quotidien"], "Try: sand, battery, noise": ["جرّب: بيج، بطارية، ضوضاء", "Z. B.: Sand, Akku, Lärm", "Essayez : sable, batterie, bruit"], "Search the store": ["ابحث في المتجر", "Shop durchsuchen", "Rechercher dans la boutique"], "Cart": ["السلة", "Warenkorb", "Panier"], "Your cart": ["سلتك", "Dein Warenkorb", "Votre panier"], "Buy": ["اشترِ", "Kaufen", "Acheter"], "From $499 or $41.58/mo. for 12 mo.": ["ابتداءً من ⁦$499⁩ أو ⁦$41.58⁩ شهرياً لمدة 12 شهراً.", "Ab 499 $ oder 41,58 $/Monat für 12 Monate.", "À partir de 499 $ ou 41,58 $/mois pendant 12 mois."], "Free delivery and easy returns.": ["توصيل مجاني وإرجاع سهل.", "Kostenlose Lieferung und einfache Rückgabe.", "Livraison gratuite et retours faciles."], "Turn it up by touch.": ["تحكّم بالصوت بلمسة.", "Lauter per Fingertipp.", "Montez le son du bout du doigt."], "A dial under your thumb handles volume, calls and tracks.": ["قرص تحت إبهامك يتحكم في الصوت والمكالمات والمقاطع.", "Ein Drehrad unter dem Daumen steuert Lautstärke, Anrufe und Titel.", "Une molette sous le pouce gère le volume, les appels et les titres."], "Soft where it counts.": ["نعومة حيث تحتاجها.", "Weich, wo es zählt.", "Douceur là où il faut."], "Plush knit cushions rest gently around each ear.": ["وسائد محبوكة ناعمة تحيط بكل أذن برفق.", "Flauschige Strickpolster liegen sanft um jedes Ohr.", "Des coussinets en maille moelleuse entourent délicatement chaque oreille."], "Light on top.": ["خفيفة على الرأس.", "Leicht auf dem Kopf.", "Légèreté sur la tête."], "A mesh canopy spreads the weight, so you forget it's there.": ["قوس شبكي يوزّع الوزن حتى تنسى أنك ترتديها.", "Ein Netzbügel verteilt das Gewicht, sodass du ihn vergisst.", "Un arceau en maille répartit le poids, jusqu'à vous le faire oublier."], "See what stands out.": ["اكتشف ما يميّزها.", "Das zeichnet sie aus.", "Découvrez ses atouts."], "Noise cancelling that shifts with you, from street to plane.": ["عزل ضوضاء يتكيّف معك من الشارع إلى الطائرة.", "Geräuschunterdrückung, die sich anpasst – von der Straße bis ins Flugzeug.", "Une réduction de bruit qui vous suit, de la rue à l'avion."], "Knit cushions that stay soft and cool for hours.": ["وسائد محبوكة تبقى ناعمة ومنعشة لساعات.", "Strickpolster, die stundenlang weich und kühl bleiben.", "Des coussinets en maille, doux et frais pendant des heures."], "One dial for volume, calls and tracks.": ["قرص واحد للصوت والمكالمات والمقاطع.", "Ein Drehrad für Lautstärke, Anrufe und Titel.", "Une seule molette pour le volume, les appels et les titres."], "A canopy that carries the weight.": ["قوس يحمل الوزن عنك.", "Ein Bügel, der das Gewicht trägt.", "Un arceau qui porte le poids."], "Pause": ["إيقاف مؤقت", "Pause", "Pause"], "Play": ["تشغيل", "Abspielen", "Lecture"], "Highlight 1": ["الميزة 1", "Highlight 1", "Point fort 1"], "Highlight 2": ["الميزة 2", "Highlight 2", "Point fort 2"], "Highlight 3": ["الميزة 3", "Highlight 3", "Point fort 3"], "Highlight 4": ["الميزة 4", "Highlight 4", "Point fort 4"], "Sound with real depth.": ["صوت بعمق حقيقي.", "Klang mit echter Tiefe.", "Un son d'une vraie profondeur."], "A custom driver keeps bass tight and voices clear, however loud you listen.": ["مكبّر مخصّص يمنحك جهيراً متماسكاً وأصواتاً واضحة مهما ارتفع الصوت.", "Ein eigens entwickelter Treiber hält den Bass präzise und Stimmen klar, egal wie laut.", "Un transducteur sur mesure garde des basses nettes et des voix claires, quel que soit le volume."], "Adaptive sound": ["الصوت المتكيّف", "Adaptiver Klang", "Le son adaptatif"], "listens inside the cup and tunes each song to the shape of your ear, even if you wear glasses.": ["يستمع من داخل السماعة ويضبط كل أغنية حسب شكل أذنك، حتى لو كنت ترتدي نظارة.", "misst im Inneren der Ohrmuschel und passt jeden Song an die Form deines Ohrs an, auch mit Brille.", "écoute à l'intérieur de la coque et ajuste chaque morceau à la forme de votre oreille, même avec des lunettes."], "Lossless audio": ["الصوت دون فقدان", "Verlustfreies Audio", "L'audio sans perte"], "over USB-C brings out every detail of the recording when you plug in.": ["عبر ⁦USB-C⁩ يُظهر كل تفاصيل التسجيل عند التوصيل بالكابل.", "über USB-C bringt beim Anschließen jedes Detail der Aufnahme zum Vorschein.", "en USB-C révèle chaque détail de l'enregistrement quand vous branchez le câble."], "Spatial audio": ["الصوت المكاني", "3D-Audio", "L'audio spatial"], "follows your head, so the stage stays put while you move.": ["يتتبّع حركة رأسك فيبقى المشهد الصوتي ثابتاً أثناء تحركك.", "folgt deinem Kopf, sodass die Klangbühne an ihrem Platz bleibt.", "suit les mouvements de votre tête : la scène sonore reste en place."], "Active Noise Cancellation": ["إلغاء الضوضاء النشط", "Aktive Geräuschunterdrückung", "Réduction de bruit active"], "The world,": ["العالم من حولك،", "Die Welt,", "Le monde,"], "turned down.": ["بصوت منخفض.", "leiser gedreht.", "en sourdine."], "Microphones on both cups hear the noise around you": ["ميكروفونات على الجانبين تلتقط الضوضاء من حولك", "Mikrofone an beiden Ohrmuscheln erfassen den Umgebungslärm", "Les micros des deux coques captent le bruit autour de vous"], "and cancel it before it reaches your ear. When you want the world back, one press lets it in.": ["وتلغيها قبل أن تصل إلى أذنك. وعندما تريد سماع ما حولك، تكفي ضغطة واحدة.", "und löschen ihn aus, bevor er dein Ohr erreicht. Ein Druck genügt, um die Umgebung wieder zu hören.", "et l'annulent avant qu'il n'atteigne votre oreille. Pour l'entendre à nouveau, une pression suffit."], "Listens with": ["تستمع عبر", "Hört mit", "Écoute avec"], "8 mics": ["8 ميكروفونات", "8 Mikros", "8 micros"], "that find noise and cancel it": ["ترصد الضوضاء وتلغيها", "die Lärm erkennen und ausschalten", "qui repèrent le bruit et l'annulent"], "Stays quiet for": ["هدوء يدوم", "Bleibt still für", "Silence pendant"], "20 hours": ["20 ساعة", "20 Stunden", "20 heures"], "on a single charge": ["بشحنة واحدة", "mit einer Ladung", "avec une seule charge"], "Easy from the first minute.": ["سهلة من أول دقيقة.", "Ganz einfach von Anfang an.", "Simple dès la première minute."], "Up to 20 hours of listening": ["حتى 20 ساعة من الاستماع", "Bis zu 20 Stunden Wiedergabe", "Jusqu'à 20 heures d'écoute"], "Made to fit": ["مصممة لتناسبك", "Passt einfach", "Faite pour vous"], "Listen together": ["استمعوا معاً", "Gemeinsam hören", "Écoutez à deux"], "Battery.": ["البطارية.", "Akku.", "Batterie."], "A short top-up adds hours.": ["شحن سريع يمنحك ساعات إضافية.", "Kurz laden bringt Stunden.", "Une courte recharge ajoute des heures."], "Comfort.": ["الراحة.", "Komfort.", "Confort."], "Cushions follow the shape of your head.": ["الوسائد تأخذ شكل رأسك.", "Die Polster passen sich deiner Kopfform an.", "Les coussinets épousent la forme de votre tête."], "Sharing.": ["المشاركة.", "Teilen.", "Partage."], "Pair two sets to one phone.": ["اربط سماعتين بهاتف واحد.", "Kopple zwei Kopfhörer mit einem Handy.", "Associez deux casques à un seul téléphone."], "Previous": ["السابق", "Zurück", "Précédent"], "Next": ["التالي", "Weiter", "Suivant"], "Pick your colour.": ["اختر لونك.", "Wähle deine Farbe.", "Choisissez votre couleur."], "Comes with a soft case and a USB-C cable.": ["تأتي مع حقيبة ناعمة وكابل ⁦USB-C⁩.", "Mit weichem Etui und USB-C-Kabel.", "Livré avec un étui souple et un câble USB-C."], "Lilac": ["بنفسجي", "Flieder", "Lilas"], "Graphite": ["رمادي غامق", "Graphit", "Graphite"], "Sand": ["بيج", "Sand", "Sable"], "Mist": ["أزرق فاتح", "Nebelblau", "Bleu brume"], "Apricot": ["مشمشي", "Apricot", "Abricot"], "Free delivery": ["توصيل مجاني", "Kostenlose Lieferung", "Livraison gratuite"], "At your door in two to four days.": ["يصلك إلى الباب خلال يومين إلى أربعة أيام.", "In zwei bis vier Tagen an deiner Tür.", "Chez vous en deux à quatre jours."], "Easy returns": ["إرجاع سهل", "Einfache Rückgabe", "Retours faciles"], "Send it back if it isn't for you.": ["أعدها إن لم تناسبك.", "Schick ihn zurück, wenn er nicht passt.", "Renvoyez-le s'il ne vous convient pas."], "Pay over time": ["ادفع بالتقسيط", "In Raten zahlen", "Paiement échelonné"], "Split the price into monthly payments.": ["قسّم السعر على دفعات شهرية.", "Teile den Preis in Monatsraten auf.", "Répartissez le prix en mensualités."], "Trade in": ["استبدال القديم", "Inzahlungnahme", "Reprise"], "Get credit for your old pair.": ["احصل على رصيد مقابل سماعتك القديمة.", "Erhalte Guthaben für deinen alten Kopfhörer.", "Obtenez un avoir pour votre ancien casque."], "Turn your world into music": ["حوّل عالمك إلى موسيقى", "Verwandle deine Welt in Musik", "Transformez votre monde en musique"], "MA STORE headphones": ["سماعات MA STORE", "MA STORE Kopfhörer", "Casque MA STORE"], "{c} added to cart": ["تمت إضافة {c} إلى السلة", "{c} in den Warenkorb gelegt", "{c} ajouté au panier"], "Decrease": ["إنقاص", "Weniger", "Diminuer"], "Increase": ["زيادة", "Mehr", "Augmenter"], "Remove": ["حذف", "Entfernen", "Supprimer"], "Total": ["المجموع", "Gesamt", "Total"], "Online payment is not set up yet.": ["الدفع الإلكتروني غير مفعّل بعد.", "Online-Zahlung ist noch nicht eingerichtet.", "Le paiement en ligne n'est pas encore activé."], "Your cart is empty. Pick a colour and press Buy.": ["سلتك فارغة. اختر لوناً واضغط «اشترِ».", "Dein Warenkorb ist leer. Wähle eine Farbe und tippe auf „Kaufen“.", "Votre panier est vide. Choisissez une couleur et appuyez sur « Acheter »."], "No results. Try a colour or \"battery\".": ["لا نتائج. جرّب اسم لون أو «بطارية».", "Keine Treffer. Versuch eine Farbe oder „Akku“.", "Aucun résultat. Essayez une couleur ou « batterie »."], "Colour": ["لون", "Farbe", "Couleur"], "Feature": ["ميزة", "Funktion", "Fonction"], "Section": ["قسم", "Abschnitt", "Rubrique"], "Shop": ["المتجر", "Shop", "Boutique"], "Service": ["خدمة", "Service", "Service"], "Lilac headphones": ["سماعة بنفسجية", "Kopfhörer Flieder", "Casque lilas"], "Graphite headphones": ["سماعة رمادية غامقة", "Kopfhörer Graphit", "Casque graphite"], "Sand headphones": ["سماعة بيج", "Kopfhörer Sand", "Casque sable"], "Mist headphones": ["سماعة زرقاء فاتحة", "Kopfhörer Nebelblau", "Casque bleu brume"], "Apricot headphones": ["سماعة مشمشية", "Kopfhörer Apricot", "Casque abricot"], "Active noise cancellation": ["إلغاء الضوضاء النشط", "Aktive Geräuschunterdrückung", "Réduction de bruit active"], "Sound quality": ["جودة الصوت", "Klangqualität", "Qualité sonore"], "Battery and comfort": ["البطارية والراحة", "Akku und Komfort", "Batterie et confort"], "Price and colours": ["السعر والألوان", "Preis und Farben", "Prix et couleurs"], "Delivery and returns": ["التوصيل والإرجاع", "Lieferung und Rückgabe", "Livraison et retours"]};
+const D={"Search": ["بحث", "Suche", "Recherche"], "Bag": ["السلة", "Warenkorb", "Panier"], "Menu": ["القائمة", "Menü", "Menu"], "Close": ["إغلاق", "Schließen", "Fermer"], "Language": ["اللغة", "Sprache", "Langue"], "Light mode": ["الوضع الأبيض", "Heller Modus", "Mode clair"], "Dark mode": ["الوضع الداكن", "Dunkler Modus", "Mode sombre"], "Design": ["التصميم", "Design", "Design"], "Highlights": ["أبرز المزايا", "Highlights", "Points forts"], "Everyday": ["الاستخدام اليومي", "Alltag", "Au quotidien"], "Search the store": ["ابحث في المتجر", "Shop durchsuchen", "Rechercher dans la boutique"], "Cart": ["السلة", "Warenkorb", "Panier"], "Your cart": ["سلتك", "Dein Warenkorb", "Votre panier"], "Buy": ["اشترِ", "Kaufen", "Acheter"], "Free delivery and easy returns.": ["توصيل مجاني وإرجاع سهل.", "Kostenlose Lieferung und einfache Rückgabe.", "Livraison gratuite et retours faciles."], "See what stands out.": ["اكتشف ما يميّزها.", "Das zeichnet sie aus.", "Découvrez ses atouts."], "Pause": ["إيقاف مؤقت", "Pause", "Pause"], "Play": ["تشغيل", "Abspielen", "Lecture"], "Highlight 1": ["الميزة 1", "Highlight 1", "Point fort 1"], "Highlight 2": ["الميزة 2", "Highlight 2", "Point fort 2"], "Highlight 3": ["الميزة 3", "Highlight 3", "Point fort 3"], "Highlight 4": ["الميزة 4", "Highlight 4", "Point fort 4"], "Easy from the first minute.": ["سهلة من أول دقيقة.", "Ganz einfach von Anfang an.", "Simple dès la première minute."], "Comfort.": ["الراحة.", "Komfort.", "Confort."], "Previous": ["السابق", "Zurück", "Précédent"], "Next": ["التالي", "Weiter", "Suivant"], "Pick your colour.": ["اختر لونك.", "Wähle deine Farbe.", "Choisissez votre couleur."], "Lilac": ["بنفسجي", "Flieder", "Lilas"], "Graphite": ["رمادي غامق", "Graphit", "Graphite"], "Sand": ["بيج", "Sand", "Sable"], "Mist": ["أزرق فاتح", "Nebelblau", "Bleu brume"], "Free delivery": ["توصيل مجاني", "Kostenlose Lieferung", "Livraison gratuite"], "At your door in two to four days.": ["يصلك إلى الباب خلال يومين إلى أربعة أيام.", "In zwei bis vier Tagen an deiner Tür.", "Chez vous en deux à quatre jours."], "Easy returns": ["إرجاع سهل", "Einfache Rückgabe", "Retours faciles"], "Send it back if it isn't for you.": ["أعدها إن لم تناسبك.", "Schick ihn zurück, wenn er nicht passt.", "Renvoyez-le s'il ne vous convient pas."], "Pay over time": ["ادفع بالتقسيط", "In Raten zahlen", "Paiement échelonné"], "Split the price into monthly payments.": ["قسّم السعر على دفعات شهرية.", "Teile den Preis in Monatsraten auf.", "Répartissez le prix en mensualités."], "{c} added to cart": ["تمت إضافة {c} إلى السلة", "{c} in den Warenkorb gelegt", "{c} ajouté au panier"], "Decrease": ["إنقاص", "Weniger", "Diminuer"], "Increase": ["زيادة", "Mehr", "Augmenter"], "Remove": ["حذف", "Entfernen", "Supprimer"], "Total": ["المجموع", "Gesamt", "Total"], "Online payment is not set up yet.": ["الدفع الإلكتروني غير مفعّل بعد.", "Online-Zahlung ist noch nicht eingerichtet.", "Le paiement en ligne n'est pas encore activé."], "Your cart is empty. Pick a colour and press Buy.": ["سلتك فارغة. اختر لوناً واضغط «اشترِ».", "Dein Warenkorb ist leer. Wähle eine Farbe und tippe auf „Kaufen“.", "Votre panier est vide. Choisissez une couleur et appuyez sur « Acheter »."], "No results. Try a colour or \"battery\".": ["لا نتائج. جرّب اسم لون أو «بطارية».", "Keine Treffer. Versuch eine Farbe oder „Akku“.", "Aucun résultat. Essayez une couleur ou « batterie »."], "Colour": ["لون", "Farbe", "Couleur"], "Feature": ["ميزة", "Funktion", "Fonction"], "Section": ["قسم", "Abschnitt", "Rubrique"], "Shop": ["المتجر", "Shop", "Boutique"], "Service": ["خدمة", "Service", "Service"], "Price and colours": ["السعر والألوان", "Preis und Farben", "Prix et couleurs"], "Delivery and returns": ["التوصيل والإرجاع", "Lieferung und Rückgabe", "Livraison et retours"], "Try: red, comfort, layers": ["جرّب: أحمر، راحة، طبقات", "Z. B.: Rot, Komfort, Schichten", "Essayez : rouge, confort, couches"], "From $49.99.": ["ابتداءً من ⁦$49.99⁩.", "Ab 49,99 $.", "À partir de 49,99 $."], "Slip in and go.": ["ارتدِه وانطلق.", "Reinschlüpfen, loslaufen.", "Enfilez et partez."], "No laces: your Crocs are on in a second.": ["بلا أربطة: ترتدي حذاء Crocs في ثانية.", "Ohne Schnürsenkel: Crocs sitzen in einer Sekunde.", "Sans lacets : vos Crocs s'enfilent en une seconde."], "Soft under your feet.": ["نعومة تحت قدميك.", "Weich unter den Füßen.", "Douceur sous vos pieds."], "Croslite foam cushions your heel and arch.": ["رغوة Croslite تبطّن الكعب وقوس القدم.", "Croslite-Schaum polstert Ferse und Fußgewölbe.", "La mousse Croslite amortit le talon et la voûte."], "Light on every step.": ["خفيف مع كل خطوة.", "Leicht bei jedem Schritt.", "Léger à chaque pas."], "A light shoe that lets you walk at ease.": ["حذاء خفيف يجعلك تمشي براحة.", "Ein leichter Schuh für entspanntes Gehen.", "Une chaussure légère pour marcher à l'aise."], "Comfort that goes with you, from home to street.": ["راحة ترافقك من البيت إلى الشارع.", "Komfort von zu Hause bis auf die Straße.", "Un confort de la maison à la rue."], "Soft foam for long hours on your feet.": ["رغوة ناعمة لساعات الوقوف الطويلة.", "Weicher Schaum für lange Stunden im Stehen.", "Une mousse douce pour les longues journées debout."], "Easy to rinse, quick to dry.": ["سهل الغسل وسريع الجفاف.", "Leicht abzuspülen, schnell trocken.", "Facile à rincer, sèche vite."], "Roomy shape that lets your toes move.": ["تصميم واسع يمنح أصابعك حرية الحركة.", "Viel Platz für die Zehen.", "De la place pour les orteils."], "Layers of comfort.": ["طبقات من الراحة.", "Schichten voller Komfort.", "Des couches de confort."], "Each layer has one job: hold, cushion and grip.": ["لكل طبقة وظيفة: الاحتواء والتبطين والثبات.", "Jede Schicht hat eine Aufgabe: Halt, Dämpfung und Grip.", "Chaque couche a son rôle : maintien, amorti et adhérence."], "The upper": ["الطبقة العلوية", "Das Obermaterial", "Le dessus"], "holds your foot gently and leaves it room to breathe.": ["تحتضن قدمك برفق وتترك لها مساحة للتنفس.", "hält den Fuß sanft und lässt ihm Luft.", "maintient le pied en douceur et le laisse respirer."], "The footbed": ["طبقة الفرش", "Das Fußbett", "La semelle intérieure"], "is where your foot rests, softening each step.": ["هي موضع استقرار قدمك، وتلطّف كل خطوة.", "trägt den Fuß und federt jeden Schritt ab.", "accueille le pied et adoucit chaque pas."], "The outsole": ["النعل الخارجي", "Die Laufsohle", "La semelle extérieure"], "meets the ground and helps you walk steadily.": ["تلامس الأرض وتساعدك على المشي بثبات.", "berührt den Boden und gibt sicheren Tritt.", "touche le sol et stabilise la marche."], "Walking comfort": ["المشي براحة", "Bequem gehen", "Marcher à l'aise"], "Every step,": ["كل خطوة،", "Jeder Schritt,", "Chaque pas,"], "made easier.": ["أسهل وأخف.", "ganz leicht.", "tout en douceur."], "Soft foam meets your foot at every step": ["رغوة ناعمة تستقبل قدمك مع كل خطوة", "Weicher Schaum bei jedem Schritt", "Une mousse douce à chaque pas"], "and keeps walking pleasant. Pick your usual size and enjoy the roomy fit.": ["وتجعل المشي ممتعاً. اختر مقاسك المعتاد واستمتع بالاتساع المريح.", "und macht das Gehen angenehm. Wähle deine übliche Größe.", "et rend la marche agréable. Prenez votre pointure habituelle."], "Built in": ["مكوّن من", "Aufgebaut aus", "Composée de"], "3 layers": ["3 طبقات", "3 Schichten", "3 couches"], "that work together": ["تعمل معاً", "die zusammenwirken", "qui travaillent ensemble"], "Goes on in": ["ترتديه في", "Angezogen in", "Enfilée en"], "1 step": ["خطوة واحدة", "1 Schritt", "1 geste"], "with no laces": ["دون أربطة", "ohne Schnürsenkel", "sans lacets"], "Walk at your pace": ["امشِ على راحتك", "Geh in deinem Tempo", "Marchez à votre rythme"], "Made for comfort": ["مصمم للراحة", "Für Komfort gemacht", "Pensée pour le confort"], "For the whole family": ["لكل العائلة", "Für die ganze Familie", "Pour toute la famille"], "Walking.": ["المشي.", "Gehen.", "Marche."], "Light enough for daily errands.": ["خفيف لمشاويرك اليومية.", "Leicht genug für den Alltag.", "Légère pour les courses du quotidien."], "Soft support under your feet.": ["دعم ناعم تحت قدميك.", "Sanfter Halt unter den Füßen.", "Un soutien doux sous les pieds."], "Family.": ["العائلة.", "Familie.", "Famille."], "Find a colour for everyone.": ["لون يناسب كل فرد.", "Eine Farbe für alle.", "Une couleur pour chacun."], "Soft, light and easy to clean.": ["ناعم وخفيف وسهل التنظيف.", "Weich, leicht und pflegeleicht.", "Douce, légère et facile à nettoyer."], "Red": ["أحمر", "Rot", "Rouge"], "Size exchange": ["تبديل المقاس", "Größentausch", "Échange de taille"], "Swap for a size that fits better.": ["بدّله بمقاس أنسب لك.", "Tausche gegen eine passendere Größe.", "Échangez contre une meilleure taille."], "Walk in comfort": ["امشِ براحة", "Bequem unterwegs", "Marchez à l'aise"], "MA STORE shoes": ["أحذية MA STORE", "MA STORE Schuhe", "Chaussures MA STORE"], "Lilac Crocs": ["Crocs بنفسجي", "Crocs Flieder", "Crocs lilas"], "Graphite Crocs": ["Crocs رمادي غامق", "Crocs Graphit", "Crocs graphite"], "Sand Crocs": ["Crocs بيج", "Crocs Sand", "Crocs sable"], "Mist Crocs": ["Crocs أزرق فاتح", "Crocs Nebelblau", "Crocs bleu brume"], "Red Crocs": ["Crocs أحمر", "Crocs Rot", "Crocs rouge"], "Layers": ["الطبقات", "Schichten", "Les couches"], "Everyday comfort": ["راحة يومية", "Komfort im Alltag", "Confort quotidien"]};
 const svgf=b=>`<svg class="flag" viewBox="0 0 30 20" aria-hidden="true">${b}</svg>`;
 const LANGS={
 ar:["العربية",svgf('<path fill="#fff" d="M0 0h30v20H0z"/><path fill="#063" d="M0 0h15v20H0z"/><path fill="#d21034" d="M18.8 6.8a5 5 0 1 0 0 6.400 4 4 0 1 1 0-6.400z"/><path fill="#d21034" d="m14.2 10 4.6-1.5-2.8 3.9V7.600l2.800 3.900z"/>')],
@@ -273,33 +269,26 @@ const label=m=="dark"?"Light mode":"Dark mode",o=orig.get(tbtn)||{};o["aria-labe
 tbtn.innerHTML=`<svg class="i" viewBox="0 0 24 24">${m=="dark"?'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.500 17.500 5 19"/>':'<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/>'}</svg>`}
 tbtn.onclick=()=>setTheme(theme=="dark"?"light":"dark");
 // [name, light, base, dark]
-const C=[["Lilac","#e6dff4","#a99fc4","#403857"],["Graphite","#8a919d","#343942","#0b0d11"],["Sand","#fbf2e3","#d3c2a8","#5e5140"],["Mist","#d9ecf2","#8aadb9","#2c454f"],["Apricot","#ffd9c4","#e29c7c","#6b3826"]];
+const C=[["Lilac","#e6dff4","#a99fc4","#403857"],["Graphite","#8a919d","#343942","#0b0d11"],["Sand","#fbf2e3","#d3c2a8","#5e5140"],["Mist","#d9ecf2","#8aadb9","#2c454f"],["Red","#ffb3b3","#d7262f","#6e0b12"]];
 let n=0;
 function hp(i,slot){const id="g"+(n++),[,l,b,d]=C[i];
 const stop=(o,k,v)=>`<stop offset="${o}" data-k="${k}" style="stop-color:${v}"/>`;
-const cup=(x,r,f)=>`<g transform="translate(${x} 270) rotate(${r}) scale(${f} 1)">
-<ellipse cx="34" cy="4" rx="52" ry="80" fill="url(#${id}p)"/><ellipse cx="46" cy="4" rx="24" ry="50" fill="#000" opacity=".45"/>
-<ellipse rx="62" ry="88" fill="url(#${id}m)"/><ellipse rx="46" ry="70" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="1.5"/>
-<ellipse rx="22" ry="34" fill="url(#${id}p)"/><path d="M-40 -48C-58 -15 -55 30 -38 55" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="5" stroke-linecap="round"/></g>`;
-return `<span class="ph" data-col="${i}" data-slot="${slot||""}"><img alt="MA STORE headphones" hidden><svg class="hp" viewBox="0 0 420 380" role="img" aria-label="MA STORE headphones">
-<defs><linearGradient id="${id}m" x1="0" y1="0" x2="1" y2="1">${stop(0,1,l)}${stop(.45,2,b)}${stop(1,3,d)}</linearGradient>
-<radialGradient id="${id}p" cx=".3" cy=".25" r=".9">${stop(0,2,b)}${stop(1,3,d)}</radialGradient></defs>
-<path d="M92 205C70 -15 350 -15 328 205" fill="none" stroke="url(#${id}m)" stroke-width="15" stroke-linecap="round"/>
-<path d="M125 85C165 20 255 20 295 85" fill="none" stroke="url(#${id}p)" stroke-width="34" stroke-linecap="round"/>
-<path d="M125 85C165 20 255 20 295 85" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="24" stroke-dasharray="1.5 5"/>
-<path d="M92 165v52M328 165v52" stroke="#c9ccd2" stroke-width="7" stroke-linecap="round"/>
-${cup(108,9,1)}${cup(312,-9,-1)}</svg></span>`}
+return `<span class="ph" data-col="${i}" data-slot="${slot||""}"><img alt="MA STORE shoes" hidden><svg class="hp" viewBox="0 0 420 380" role="img" aria-label="MA STORE shoes">
+<defs><linearGradient id="${id}m" x1="0" y1="0" x2="1" y2="1">${stop(0,1,l)}${stop(.45,2,b)}${stop(1,3,d)}</linearGradient></defs>
+<path d="M60 205C65 140 100 115 145 120C175 165 230 150 265 145C325 155 370 180 368 215Z" fill="url(#${id}m)"/>
+<rect x="55" y="232" width="320" height="22" rx="11" fill="url(#${id}m)" opacity=".6"/>
+<path d="M50 275H380Q378 320 335 320H85Q50 320 50 275Z" fill="url(#${id}m)"/></svg></span>`}
 const BAD=new Set();
-function apply(){$$(".ph").forEach(h=>{const u=[IMAGES[h.dataset.slot],IMAGES["c"+h.dataset.col]].find(x=>x&&!BAD.has(x)),im=h.firstElementChild,svg=h.lastElementChild;
+function apply(){$$(".ph").forEach(h=>{const u=[IMAGES[h.dataset.slot],/^[hl]/.test(h.dataset.slot)?null:IMAGES["c"+h.dataset.col]].find(x=>x&&!BAD.has(x)),im=h.firstElementChild,svg=h.lastElementChild;
 h.classList.toggle("own",!!u);
 if(u){if(im.getAttribute("src")!==u){im.onerror=()=>{BAD.add(u);im.hidden=true;svg.style.display="";h.classList.remove("own")};im.src=u}im.hidden=false;svg.style.display="none"}
 else{im.hidden=true;svg.style.display=""}})}
 function paint(el,i){$$("stop",el).forEach(s=>s.style.stopColor=C[i][s.dataset.k]);$$(".ph",el).forEach(h=>h.dataset.col=i);apply()}
 $$("[data-hp]").forEach(e=>e.innerHTML=hp(1));
 
-const H=[["Noise cancelling that shifts with you, from street to plane.",1,"#1a1a1d","-20% -10% 0"],["Knit cushions that stay soft and cool for hours.",4,"#4a261b","-55% -30% 0"],["One dial for volume, calls and tracks.",0,"#2a2140","-30% 5% 0"],["A canopy that carries the weight.",3,"#16313a","0 -10%"]];
+const H=[["Comfort that goes with you, from home to street.",1,"#1a1a1d","-20% -10% 0"],["Soft foam for long hours on your feet.",4,"#4a0f14","-55% -30% 0"],["Easy to rinse, quick to dry.",0,"#2a2140","-30% 5% 0"],["Roomy shape that lets your toes move.",3,"#16313a","0 -10%"]];
 $("#hl").innerHTML=H.map(([t,c,tone,m],j)=>`<div class="slide" style="--tone:${tone};--m:${m}"><div class="art">${hp(c,"h"+j)}</div><p>${t}</p></div>`).join("");
-const L=[["Up to 20 hours of listening",3,"#5d86a5","Battery.","A short top-up adds hours."],["Made to fit",4,"#c98562","Comfort.","Cushions follow the shape of your head."],["Listen together",0,"#6c5f8c","Sharing.","Pair two sets to one phone."]];
+const L=[["Walk at your pace",3,"#5d86a5","Walking.","Light enough for daily errands."],["Made for comfort",4,"#c4323a","Comfort.","Soft support under your feet."],["For the whole family",0,"#6c5f8c","Family.","Find a colour for everyone."]];
 $("#life").innerHTML=L.map(([h,c,tone,a,t],j)=>`<div><div class="art" style="--tone:${tone}"><h3>${h}</h3>${hp(c,"l"+j)}</div><p><b>${a}</b> ${t}</p></div>`).join("");
 const mid=e=>{const r=e.getBoundingClientRect();return r.left+r.width/2};
 const go=(t,i)=>t.scrollBy({left:mid(t.children[i])-mid(t),behavior:"smooth"});
@@ -329,22 +318,22 @@ let c=1;steps.forEach(s=>{if(s.getBoundingClientRect().top<innerHeight*.6)c=+s.d
 if(c!=last){last=c;paint(roll,c)}}
 addEventListener("scroll",onScroll,{passive:true});onScroll();
 
-$(".eq").innerHTML=Array.from({length:29},(_,i)=>`<i style="--h:${30+Math.abs(Math.sin(i*.55))*150}px;animation-delay:${-i*.13}s"></i>`).join("");
+$(".eq").innerHTML=[90,70,80].map((w,i)=>`<i style="width:${w}%;animation-delay:${-i*.5}s"></i>`).join("");
 let color=1;const sw=$("#sw");sw.innerHTML=C.map(c=>`<button style="--s:${c[2]}" aria-label="${c[0]}"></button>`).join("");
 function pick(i){color=i;paint($("#pstage"),i);$("#cname").textContent=tr(C[i][0]);[...sw.children].forEach((b,j)=>b.setAttribute("aria-pressed",i==j))}
 [...sw.children].forEach((b,i)=>b.onclick=()=>pick(i));pick(1);
-$("#serv").innerHTML=[["Free delivery","At your door in two to four days.","M2 6h11v11H2zM13 10h5l3 4v3h-8M6 19a2 2 0 1 0 .1 0M17 19a2 2 0 1 0 .1 0"],["Easy returns","Send it back if it isn't for you.","M9 6 4 11l5 5M4 11h10a6 6 0 0 1 0 12"],["Pay over time","Split the price into monthly payments.","M2 6h20v13H2zM2 10h20"],["Trade in","Get credit for your old pair.","M4 9a8 8 0 0 1 14-3l2 2M20 3v5h-5M20 15a8 8 0 0 1-14 3l-2-2M4 21v-5h5"]].map(([h,t,d])=>`<div class="card"><svg class="i" viewBox="0 0 24 24"><path d="${d}"/></svg><h3>${h}</h3><p>${t}</p></div>`).join("");
+$("#serv").innerHTML=[["Free delivery","At your door in two to four days.","M2 6h11v11H2zM13 10h5l3 4v3h-8M6 19a2 2 0 1 0 .1 0M17 19a2 2 0 1 0 .1 0"],["Easy returns","Send it back if it isn't for you.","M9 6 4 11l5 5M4 11h10a6 6 0 0 1 0 12"],["Pay over time","Split the price into monthly payments.","M2 6h20v13H2zM2 10h20"],["Size exchange","Swap for a size that fits better.","M4 9a8 8 0 0 1 14-3l2 2M20 3v5h-5M20 15a8 8 0 0 1-14 3l-2-2M4 21v-5h5"]].map(([h,t,d])=>`<div class="card"><svg class="i" viewBox="0 0 24 24"><path d="${d}"/></svg><h3>${h}</h3><p>${t}</p></div>`).join("");
 
 let tt;
 function toast(m){const t=$("#toast");t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,2200)}
 
 // cart: {colour index: quantity}
-const PRICE=499;let cart={};
+const PRICE=49.99;let cart={};
 try{const v=JSON.parse(localStorage.getItem("cart"))||{};for(const k in v)if(C[k]&&v[k]>0)cart[k]=Math.floor(v[k])}catch(e){}
 function draw(){
 const ks=Object.keys(cart),count=ks.reduce((t,k)=>t+cart[k],0);
 $("#bagn").textContent=count||"";
-$("#items").innerHTML=count?ks.map(k=>`<div class="item"><div class="th">${hp(+k)}</div><div class="info"><b>MA STORE</b> · <span>${C[k][0]}</span><br><bdi dir="ltr">$${PRICE*cart[k]}</bdi><div class="qty"><button data-k="${k}" data-q="-1" aria-label="Decrease">−</button><span>${cart[k]}</span><button data-k="${k}" data-q="1" aria-label="Increase">+</button><button class="rm" data-k="${k}" data-q="0">Remove</button></div></div></div>`).join("")+`<div class="total"><span>Total</span><bdi dir="ltr">$${count*PRICE}</bdi></div><p style="color:var(--mute)">Online payment is not set up yet.</p>`:`<p style="color:var(--mute)">Your cart is empty. Pick a colour and press Buy.</p>`;
+$("#items").innerHTML=count?ks.map(k=>`<div class="item"><div class="th">${hp(+k)}</div><div class="info"><b>MA STORE</b> · <span>${C[k][0]}</span><br><bdi dir="ltr">$${(PRICE*cart[k]).toFixed(2)}</bdi><div class="qty"><button data-k="${k}" data-q="-1" aria-label="Decrease">−</button><span>${cart[k]}</span><button data-k="${k}" data-q="1" aria-label="Increase">+</button><button class="rm" data-k="${k}" data-q="0">Remove</button></div></div></div>`).join("")+`<div class="total"><span>Total</span><bdi dir="ltr">$${(count*PRICE).toFixed(2)}</bdi></div><p style="color:var(--mute)">Online payment is not set up yet.</p>`:`<p style="color:var(--mute)">Your cart is empty. Pick a colour and press Buy.</p>`;
 apply();translate($("#cart"));
 try{localStorage.setItem("cart",JSON.stringify(cart))}catch(e){}}
 $("#items").onclick=e=>{const b=e.target.closest("[data-q]");if(!b)return;const k=b.dataset.k,q=+b.dataset.q;cart[k]=q?cart[k]+q:0;if(cart[k]<1)delete cart[k];draw()};
@@ -352,9 +341,9 @@ $$("[data-buy]").forEach(b=>b.onclick=()=>{const i=b.closest(".pick")?color:1;ca
 draw();
 
 // search: [title, type, extra words, section or colour index]
-const X=[...C.map((c,i)=>[c[0]+" headphones","Colour","color colour لون سماعة "+["بنفسجي","أسود رمادي","بيج","أزرق","برتقالي وردي"][i],i]),
-["Active noise cancellation","Feature","anc quiet mics ضوضاء عزل",".anc"],["Sound quality","Feature","audio lossless spatial adaptive bass صوت","#sound"],
-["Highlights","Section","cushions dial canopy comfort مميزات","#highlights"],["Battery and comfort","Feature","hours charge sharing بطارية شحن","#everyday"],
+const X=[...C.map((c,i)=>[c[0]+" Crocs","Colour","color colour لون حذاء crocs "+["بنفسجي","أسود رمادي","بيج","أزرق","أحمر"][i],i]),
+["Walking comfort","Feature","walk step مشي راحة",".anc"],["Layers","Feature","upper footbed outsole طبقات","#sound"],
+["Highlights","Section","comfort foam rinse مميزات راحة","#highlights"],["Everyday comfort","Feature","walking family مشي عائلة","#everyday"],
 ["Price and colours","Shop","buy cost سعر شراء الوان","#sw"],["Delivery and returns","Service","shipping pay trade توصيل ارجاع دفع","#serv"]];
 function find(){const q=$("#q").value.trim().toLowerCase(),r=X.filter(x=>(x[0]+" "+x[1]+" "+x[2]+" "+tr(x[0])+" "+tr(x[1])).toLowerCase().includes(q));
 $("#results").innerHTML=r.length?r.map(x=>`<button class="res" data-n="${X.indexOf(x)}"><i style="${typeof x[3]=="number"?"--s:"+C[x[3]][2]:""}"></i>${x[0]}<small>${x[1]}</small></button>`).join(""):`<p style="padding:20px 4px;color:var(--mute)">No results. Try a colour or "battery".</p>`;translate($("#results"))}
