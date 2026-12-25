@@ -242,7 +242,7 @@ header .wrap{gap:18px}
 
 <script>
 // ===== السعر بالدينار الجزائري: غيّر الرقم هنا فقط =====
-const PRICE=7500;
+const PRICE=4000;
 const money=n=>n.toLocaleString("fr-FR")+(document.documentElement.lang=="ar"?" دج":" DA");
 const IMAGES={};document.querySelectorAll("#photos img,#highlight-photos img,#life-photos img,#layers-photo img").forEach(i=>{const u=i.getAttribute("src").trim();if(u)IMAGES[i.dataset.photo]=u});
 const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
