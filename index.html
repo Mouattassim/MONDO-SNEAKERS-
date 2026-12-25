@@ -142,6 +142,33 @@ header .wrap{gap:18px}
 .track.life{align-items:flex-start}
 .life .art{height:auto;aspect-ratio:4/5}
 .life .art .ph.own img{object-fit:contain;object-position:top}
+#order{display:grid;gap:14px;margin-top:20px}
+#order[hidden]{display:none}
+#order label{display:grid;gap:6px;font-weight:600}
+#order input,#order select,.item select{font:inherit;background:var(--field);color:var(--fg);border:1px solid var(--line);border-radius:12px;padding:12px}
+.item select{padding:6px 10px;margin-top:8px}
+#com2[hidden]{display:none}
+#sum>div{display:flex;justify-content:space-between;padding:4px 0}
+#sum>div:last-child{font-size:22px;font-weight:700;border-top:1px solid var(--line);padding-top:10px}
+/* ===== الكمبيوتر والشاشات الكبيرة ===== */
+@media(min-width:900px){
+.wrap{max-width:1100px}
+section{padding-block:96px}
+.hero .stage{max-width:520px}
+#hl{display:grid;grid-template-columns:1fr 1fr;gap:20px;overflow:visible}
+#highlights .ctl{display:none}
+.track.life{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;overflow:visible}
+#everyday .arrows{display:none}
+.feat{max-width:640px;margin-inline:auto}
+.anc,.card.pick{max-width:760px;margin-inline:auto}
+.panel>div{max-width:640px}
+}
+/* السلة: لا تتجاوز عرض شاشة الهاتف */
+.panel{overflow-x:hidden}
+#order,#order label{grid-template-columns:minmax(0,1fr)}
+#order input,#order select{width:100%;min-width:0;max-width:100%}
+#sum>div{gap:12px;flex-wrap:wrap}
+.item select{display:block}
 </style>
 
 <!-- ================= صور المنتجات =================
@@ -203,7 +230,16 @@ header .wrap{gap:18px}
 
 <div class="panel" id="search" role="dialog" aria-label="Search" hidden><div><div class="top">Search<button data-x aria-label="Close">✕</button></div>
 <input id="q" type="search" placeholder="Try: red, comfort, layers" aria-label="Search the store" autocomplete="off"><div id="results"></div></div></div>
-<div class="panel" id="cart" role="dialog" aria-label="Cart" hidden><div><div class="top">Your cart<button data-x aria-label="Close">✕</button></div><div id="items"></div></div></div>
+<div class="panel" id="cart" role="dialog" aria-label="Cart" hidden><div><div class="top">Your cart<button data-x aria-label="Close">✕</button></div><div id="items"></div>
+<form id="order" hidden>
+<label><span>Full name</span><input name="name" autocomplete="name" required minlength="3"></label>
+<label><span>Phone number</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="0XXXXXXXXX" required></label>
+<label><span>Wilaya</span><select name="wilaya" id="wil" required></select></label>
+<label><span>Commune</span><select name="commune" id="com" required disabled></select><input name="commune2" id="com2" hidden></label>
+<div id="sum" aria-live="polite"></div>
+<button class="btn" type="submit">Confirm order</button>
+<p id="omsg" role="alert"></p>
+</form></div></div>
 
 <main id="top">
 <section class="hero wrap"><h1>CROCSI</h1>
@@ -238,8 +274,7 @@ header .wrap{gap:18px}
 
 <section class="wrap"><h2>Pick your colour.</h2>
 <div class="card pick"><div class="stage" id="pstage" data-hp></div><h3>CROCSI</h3><p>Soft, light and easy to clean.</p>
-<div class="sw" id="sw"></div><small id="cname" aria-live="polite"></small><div class="buy"><bdi data-price="1"></bdi> <button class="btn" data-buy>Buy</button></div></div>
-<div class="serv" id="serv"></div></section>
+<div class="sw" id="sw"></div><small id="cname" aria-live="polite"></small><div class="buy"><bdi data-price="1"></bdi> <button class="btn" data-buy>Buy</button></div></div></section>
 </main>
 <footer class="wrap"><div>CROCSI</div><small>Walk in comfort</small></footer>
 <p id="toast" role="status" hidden></p>
@@ -251,7 +286,7 @@ const money=n=>n.toLocaleString("fr-FR")+(document.documentElement.lang=="ar"?" 
 const IMAGES={};document.querySelectorAll("#photos img,#highlight-photos img,#life-photos img,#layers-photo img").forEach(i=>{const u=i.getAttribute("src").trim();if(u)IMAGES[i.dataset.photo]=u});
 const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
 // ===== languages and theme =====
-const D={"Search": ["بحث", "Suche", "Recherche"], "Bag": ["السلة", "Warenkorb", "Panier"], "Menu": ["القائمة", "Menü", "Menu"], "Close": ["إغلاق", "Schließen", "Fermer"], "Language": ["اللغة", "Sprache", "Langue"], "Light mode": ["الوضع الأبيض", "Heller Modus", "Mode clair"], "Dark mode": ["الوضع الداكن", "Dunkler Modus", "Mode sombre"], "Design": ["التصميم", "Design", "Design"], "Highlights": ["أبرز المزايا", "Highlights", "Points forts"], "Everyday": ["الاستخدام اليومي", "Alltag", "Au quotidien"], "Search the store": ["ابحث في المتجر", "Shop durchsuchen", "Rechercher dans la boutique"], "Cart": ["السلة", "Warenkorb", "Panier"], "Your cart": ["سلتك", "Dein Warenkorb", "Votre panier"], "Buy": ["اشترِ", "Kaufen", "Acheter"], "Delivery available, with easy returns.": ["التوصيل متوفر والإرجاع سهل.", "Lieferung verfügbar, einfache Rückgabe.", "Livraison disponible et retours faciles."], "See what stands out.": ["اكتشف ما يميّزها.", "Das zeichnet sie aus.", "Découvrez ses atouts."], "Pause": ["إيقاف مؤقت", "Pause", "Pause"], "Play": ["تشغيل", "Abspielen", "Lecture"], "Highlight 1": ["الميزة 1", "Highlight 1", "Point fort 1"], "Highlight 2": ["الميزة 2", "Highlight 2", "Point fort 2"], "Highlight 3": ["الميزة 3", "Highlight 3", "Point fort 3"], "Highlight 4": ["الميزة 4", "Highlight 4", "Point fort 4"], "Easy from the first minute.": ["سهلة من أول دقيقة.", "Ganz einfach von Anfang an.", "Simple dès la première minute."], "Comfort.": ["الراحة.", "Komfort.", "Confort."], "Previous": ["السابق", "Zurück", "Précédent"], "Next": ["التالي", "Weiter", "Suivant"], "Pick your colour.": ["اختر لونك.", "Wähle deine Farbe.", "Choisissez votre couleur."], "Lilac": ["بنفسجي", "Flieder", "Lilas"], "Graphite": ["رمادي غامق", "Graphit", "Graphite"], "Sand": ["بيج", "Sand", "Sable"], "Mist": ["أزرق فاتح", "Nebelblau", "Bleu brume"], "Delivery available": ["التوصيل متوفر", "Lieferung verfügbar", "Livraison disponible"], "At your door in two to four days.": ["يصلك إلى الباب خلال يومين إلى أربعة أيام.", "In zwei bis vier Tagen an deiner Tür.", "Chez vous en deux à quatre jours."], "Easy returns": ["إرجاع سهل", "Einfache Rückgabe", "Retours faciles"], "Send it back if it isn't for you.": ["أعدها إن لم تناسبك.", "Schick ihn zurück, wenn er nicht passt.", "Renvoyez-le s'il ne vous convient pas."], "{c} added to cart": ["تمت إضافة {c} إلى السلة", "{c} in den Warenkorb gelegt", "{c} ajouté au panier"], "Decrease": ["إنقاص", "Weniger", "Diminuer"], "Increase": ["زيادة", "Mehr", "Augmenter"], "Remove": ["حذف", "Entfernen", "Supprimer"], "Total": ["المجموع", "Gesamt", "Total"], "Online payment is not set up yet.": ["الدفع الإلكتروني غير مفعّل بعد.", "Online-Zahlung ist noch nicht eingerichtet.", "Le paiement en ligne n'est pas encore activé."], "Your cart is empty. Pick a colour and press Buy.": ["سلتك فارغة. اختر لوناً واضغط «اشترِ».", "Dein Warenkorb ist leer. Wähle eine Farbe und tippe auf „Kaufen“.", "Votre panier est vide. Choisissez une couleur et appuyez sur « Acheter »."], "No results. Try a colour or \"battery\".": ["لا نتائج. جرّب اسم لون أو «بطارية».", "Keine Treffer. Versuch eine Farbe oder „Akku“.", "Aucun résultat. Essayez une couleur ou « batterie »."], "Colour": ["لون", "Farbe", "Couleur"], "Feature": ["ميزة", "Funktion", "Fonction"], "Section": ["قسم", "Abschnitt", "Rubrique"], "Shop": ["المتجر", "Shop", "Boutique"], "Service": ["خدمة", "Service", "Service"], "Price and colours": ["السعر والألوان", "Preis und Farben", "Prix et couleurs"], "Delivery and returns": ["التوصيل والإرجاع", "Lieferung und Rückgabe", "Livraison et retours"], "Try: red, comfort, layers": ["جرّب: أحمر، راحة، طبقات", "Z. B.: Rot, Komfort, Schichten", "Essayez : rouge, confort, couches"], "From {p}.": ["ابتداءً من {p}.", "Ab {p}.", "À partir de {p}."], "Slip in and go.": ["ارتدِه وانطلق.", "Reinschlüpfen, loslaufen.", "Enfilez et partez."], "No laces: your Crocs are on in a second.": ["بلا أربطة: ترتدي حذاء Crocs في ثانية.", "Ohne Schnürsenkel: Crocs sitzen in einer Sekunde.", "Sans lacets : vos Crocs s'enfilent en une seconde."], "Soft under your feet.": ["نعومة تحت قدميك.", "Weich unter den Füßen.", "Douceur sous vos pieds."], "Croslite foam cushions your heel and arch.": ["رغوة Croslite تبطّن الكعب وقوس القدم.", "Croslite-Schaum polstert Ferse und Fußgewölbe.", "La mousse Croslite amortit le talon et la voûte."], "Light on every step.": ["خفيف مع كل خطوة.", "Leicht bei jedem Schritt.", "Léger à chaque pas."], "A light shoe that lets you walk at ease.": ["حذاء خفيف يجعلك تمشي براحة.", "Ein leichter Schuh für entspanntes Gehen.", "Une chaussure légère pour marcher à l'aise."], "Comfort that goes with you, from home to street.": ["راحة ترافقك من البيت إلى الشارع.", "Komfort von zu Hause bis auf die Straße.", "Un confort de la maison à la rue."], "Soft foam for long hours on your feet.": ["رغوة ناعمة لساعات الوقوف الطويلة.", "Weicher Schaum für lange Stunden im Stehen.", "Une mousse douce pour les longues journées debout."], "Easy to rinse, quick to dry.": ["سهل الغسل وسريع الجفاف.", "Leicht abzuspülen, schnell trocken.", "Facile à rincer, sèche vite."], "Roomy shape that lets your toes move.": ["تصميم واسع يمنح أصابعك حرية الحركة.", "Viel Platz für die Zehen.", "De la place pour les orteils."], "Layers of comfort.": ["طبقات من الراحة.", "Schichten voller Komfort.", "Des couches de confort."], "Each layer has one job: hold, cushion and grip.": ["لكل طبقة وظيفة: الاحتواء والتبطين والثبات.", "Jede Schicht hat eine Aufgabe: Halt, Dämpfung und Grip.", "Chaque couche a son rôle : maintien, amorti et adhérence."], "The upper": ["الطبقة العلوية", "Das Obermaterial", "Le dessus"], "holds your foot gently and leaves it room to breathe.": ["تحتضن قدمك برفق وتترك لها مساحة للتنفس.", "hält den Fuß sanft und lässt ihm Luft.", "maintient le pied en douceur et le laisse respirer."], "The footbed": ["طبقة الفرش", "Das Fußbett", "La semelle intérieure"], "is where your foot rests, softening each step.": ["هي موضع استقرار قدمك، وتلطّف كل خطوة.", "trägt den Fuß und federt jeden Schritt ab.", "accueille le pied et adoucit chaque pas."], "The outsole": ["النعل الخارجي", "Die Laufsohle", "La semelle extérieure"], "meets the ground and helps you walk steadily.": ["تلامس الأرض وتساعدك على المشي بثبات.", "berührt den Boden und gibt sicheren Tritt.", "touche le sol et stabilise la marche."], "Walking comfort": ["المشي براحة", "Bequem gehen", "Marcher à l'aise"], "Every step,": ["كل خطوة،", "Jeder Schritt,", "Chaque pas,"], "made easier.": ["أسهل وأخف.", "ganz leicht.", "tout en douceur."], "Soft foam meets your foot at every step": ["رغوة ناعمة تستقبل قدمك مع كل خطوة", "Weicher Schaum bei jedem Schritt", "Une mousse douce à chaque pas"], "and keeps walking pleasant. Pick your usual size and enjoy the roomy fit.": ["وتجعل المشي ممتعاً. اختر مقاسك المعتاد واستمتع بالاتساع المريح.", "und macht das Gehen angenehm. Wähle deine übliche Größe.", "et rend la marche agréable. Prenez votre pointure habituelle."], "Built in": ["مكوّن من", "Aufgebaut aus", "Composée de"], "3 layers": ["3 طبقات", "3 Schichten", "3 couches"], "that work together": ["تعمل معاً", "die zusammenwirken", "qui travaillent ensemble"], "Goes on in": ["ترتديه في", "Angezogen in", "Enfilée en"], "1 step": ["خطوة واحدة", "1 Schritt", "1 geste"], "with no laces": ["دون أربطة", "ohne Schnürsenkel", "sans lacets"], "Walk at your pace": ["امشِ على راحتك", "Geh in deinem Tempo", "Marchez à votre rythme"], "Made for comfort": ["مصمم للراحة", "Für Komfort gemacht", "Pensée pour le confort"], "For the whole family": ["لكل العائلة", "Für die ganze Familie", "Pour toute la famille"], "Walking.": ["المشي.", "Gehen.", "Marche."], "Light enough for daily errands.": ["خفيف لمشاويرك اليومية.", "Leicht genug für den Alltag.", "Légère pour les courses du quotidien."], "Soft support under your feet.": ["دعم ناعم تحت قدميك.", "Sanfter Halt unter den Füßen.", "Un soutien doux sous les pieds."], "Family.": ["العائلة.", "Familie.", "Famille."], "Find a colour for everyone.": ["لون يناسب كل فرد.", "Eine Farbe für alle.", "Une couleur pour chacun."], "Soft, light and easy to clean.": ["ناعم وخفيف وسهل التنظيف.", "Weich, leicht und pflegeleicht.", "Douce, légère et facile à nettoyer."], "Red": ["أحمر", "Rot", "Rouge"], "Size exchange": ["تبديل المقاس", "Größentausch", "Échange de taille"], "Swap for a size that fits better.": ["بدّله بمقاس أنسب لك.", "Tausche gegen eine passendere Größe.", "Échangez contre une meilleure taille."], "Walk in comfort": ["امشِ براحة", "Bequem unterwegs", "Marchez à l'aise"], "CROCSI shoes": ["أحذية CROCSI", "CROCSI Schuhe", "Chaussures CROCSI"], "Lilac Crocs": ["Crocs بنفسجي", "Crocs Flieder", "Crocs lilas"], "Graphite Crocs": ["Crocs رمادي غامق", "Crocs Graphit", "Crocs graphite"], "Sand Crocs": ["Crocs بيج", "Crocs Sand", "Crocs sable"], "Mist Crocs": ["Crocs أزرق فاتح", "Crocs Nebelblau", "Crocs bleu brume"], "Red Crocs": ["Crocs أحمر", "Crocs Rot", "Crocs rouge"], "Layers": ["الطبقات", "Schichten", "Les couches"], "Everyday comfort": ["راحة يومية", "Komfort im Alltag", "Confort quotidien"]};
+const D={"Commune": ["البلدية", "Gemeinde", "Commune"], "Choose your commune": ["اختر بلديتك", "Gemeinde wählen", "Choisissez votre commune"], "Products": ["سعر المنتجات", "Produkte", "Produits"], "Delivery": ["سعر التوصيل", "Lieferung", "Livraison"], "To be confirmed": ["يُحدد لاحقاً", "Wird bestätigt", "À confirmer"], "Full name": ["الاسم الكامل", "Vollständiger Name", "Nom complet"], "Phone number": ["رقم الهاتف", "Telefonnummer", "Numéro de téléphone"], "Wilaya": ["الولاية", "Wilaya", "Wilaya"], "Choose your wilaya": ["اختر ولايتك", "Wilaya wählen", "Choisissez votre wilaya"], "Size": ["المقاس", "Größe", "Pointure"], "Confirm order": ["تأكيد الطلب", "Bestellung bestätigen", "Confirmer la commande"], "Choose a size for each item.": ["اختر المقاس لكل حذاء.", "Wähle für jeden Artikel eine Größe.", "Choisissez une pointure pour chaque article."], "Enter your name.": ["أدخل اسمك.", "Gib deinen Namen ein.", "Saisissez votre nom."], "Enter a valid phone number.": ["أدخل رقم هاتف صحيحاً.", "Gib eine gültige Telefonnummer ein.", "Saisissez un numéro valide."], "Order not sent: the store number is not set.": ["لم يُرسل الطلب: رقم المتجر غير مضبوط.", "Nicht gesendet: Shop-Nummer fehlt.", "Commande non envoyée : numéro de la boutique manquant."], "Press send in WhatsApp to finish your order.": ["اضغط «إرسال» في واتساب لإتمام طلبك.", "Tippe in WhatsApp auf Senden.", "Appuyez sur Envoyer dans WhatsApp."], "Search": ["بحث", "Suche", "Recherche"], "Bag": ["السلة", "Warenkorb", "Panier"], "Menu": ["القائمة", "Menü", "Menu"], "Close": ["إغلاق", "Schließen", "Fermer"], "Language": ["اللغة", "Sprache", "Langue"], "Light mode": ["الوضع الأبيض", "Heller Modus", "Mode clair"], "Dark mode": ["الوضع الداكن", "Dunkler Modus", "Mode sombre"], "Design": ["التصميم", "Design", "Design"], "Highlights": ["أبرز المزايا", "Highlights", "Points forts"], "Everyday": ["الاستخدام اليومي", "Alltag", "Au quotidien"], "Search the store": ["ابحث في المتجر", "Shop durchsuchen", "Rechercher dans la boutique"], "Cart": ["السلة", "Warenkorb", "Panier"], "Your cart": ["سلتك", "Dein Warenkorb", "Votre panier"], "Buy": ["اشترِ", "Kaufen", "Acheter"], "Delivery available, with easy returns.": ["التوصيل متوفر والإرجاع سهل.", "Lieferung verfügbar, einfache Rückgabe.", "Livraison disponible et retours faciles."], "See what stands out.": ["اكتشف ما يميّزها.", "Das zeichnet sie aus.", "Découvrez ses atouts."], "Pause": ["إيقاف مؤقت", "Pause", "Pause"], "Play": ["تشغيل", "Abspielen", "Lecture"], "Highlight 1": ["الميزة 1", "Highlight 1", "Point fort 1"], "Highlight 2": ["الميزة 2", "Highlight 2", "Point fort 2"], "Highlight 3": ["الميزة 3", "Highlight 3", "Point fort 3"], "Highlight 4": ["الميزة 4", "Highlight 4", "Point fort 4"], "Easy from the first minute.": ["سهلة من أول دقيقة.", "Ganz einfach von Anfang an.", "Simple dès la première minute."], "Comfort.": ["الراحة.", "Komfort.", "Confort."], "Previous": ["السابق", "Zurück", "Précédent"], "Next": ["التالي", "Weiter", "Suivant"], "Pick your colour.": ["اختر لونك.", "Wähle deine Farbe.", "Choisissez votre couleur."], "Lilac": ["بنفسجي", "Flieder", "Lilas"], "Graphite": ["رمادي غامق", "Graphit", "Graphite"], "Sand": ["بيج", "Sand", "Sable"], "Mist": ["أزرق فاتح", "Nebelblau", "Bleu brume"], "Delivery available": ["التوصيل متوفر", "Lieferung verfügbar", "Livraison disponible"], "At your door in two to four days.": ["يصلك إلى الباب خلال يومين إلى أربعة أيام.", "In zwei bis vier Tagen an deiner Tür.", "Chez vous en deux à quatre jours."], "Easy returns": ["إرجاع سهل", "Einfache Rückgabe", "Retours faciles"], "Send it back if it isn't for you.": ["أعدها إن لم تناسبك.", "Schick ihn zurück, wenn er nicht passt.", "Renvoyez-le s'il ne vous convient pas."], "{c} added to cart": ["تمت إضافة {c} إلى السلة", "{c} in den Warenkorb gelegt", "{c} ajouté au panier"], "Decrease": ["إنقاص", "Weniger", "Diminuer"], "Increase": ["زيادة", "Mehr", "Augmenter"], "Remove": ["حذف", "Entfernen", "Supprimer"], "Total": ["المجموع", "Gesamt", "Total"], "Online payment is not set up yet.": ["الدفع الإلكتروني غير مفعّل بعد.", "Online-Zahlung ist noch nicht eingerichtet.", "Le paiement en ligne n'est pas encore activé."], "Your cart is empty. Pick a colour and press Buy.": ["سلتك فارغة. اختر لوناً واضغط «اشترِ».", "Dein Warenkorb ist leer. Wähle eine Farbe und tippe auf „Kaufen“.", "Votre panier est vide. Choisissez une couleur et appuyez sur « Acheter »."], "No results. Try a colour or \"battery\".": ["لا نتائج. جرّب اسم لون أو «بطارية».", "Keine Treffer. Versuch eine Farbe oder „Akku“.", "Aucun résultat. Essayez une couleur ou « batterie »."], "Colour": ["لون", "Farbe", "Couleur"], "Feature": ["ميزة", "Funktion", "Fonction"], "Section": ["قسم", "Abschnitt", "Rubrique"], "Shop": ["المتجر", "Shop", "Boutique"], "Service": ["خدمة", "Service", "Service"], "Price and colours": ["السعر والألوان", "Preis und Farben", "Prix et couleurs"], "Delivery and returns": ["التوصيل والإرجاع", "Lieferung und Rückgabe", "Livraison et retours"], "Try: red, comfort, layers": ["جرّب: أحمر، راحة، طبقات", "Z. B.: Rot, Komfort, Schichten", "Essayez : rouge, confort, couches"], "From {p}.": ["ابتداءً من {p}.", "Ab {p}.", "À partir de {p}."], "Slip in and go.": ["ارتدِه وانطلق.", "Reinschlüpfen, loslaufen.", "Enfilez et partez."], "No laces: your Crocs are on in a second.": ["بلا أربطة: ترتدي حذاء Crocs في ثانية.", "Ohne Schnürsenkel: Crocs sitzen in einer Sekunde.", "Sans lacets : vos Crocs s'enfilent en une seconde."], "Soft under your feet.": ["نعومة تحت قدميك.", "Weich unter den Füßen.", "Douceur sous vos pieds."], "Croslite foam cushions your heel and arch.": ["رغوة Croslite تبطّن الكعب وقوس القدم.", "Croslite-Schaum polstert Ferse und Fußgewölbe.", "La mousse Croslite amortit le talon et la voûte."], "Light on every step.": ["خفيف مع كل خطوة.", "Leicht bei jedem Schritt.", "Léger à chaque pas."], "A light shoe that lets you walk at ease.": ["حذاء خفيف يجعلك تمشي براحة.", "Ein leichter Schuh für entspanntes Gehen.", "Une chaussure légère pour marcher à l'aise."], "Comfort that goes with you, from home to street.": ["راحة ترافقك من البيت إلى الشارع.", "Komfort von zu Hause bis auf die Straße.", "Un confort de la maison à la rue."], "Soft foam for long hours on your feet.": ["رغوة ناعمة لساعات الوقوف الطويلة.", "Weicher Schaum für lange Stunden im Stehen.", "Une mousse douce pour les longues journées debout."], "Easy to rinse, quick to dry.": ["سهل الغسل وسريع الجفاف.", "Leicht abzuspülen, schnell trocken.", "Facile à rincer, sèche vite."], "Roomy shape that lets your toes move.": ["تصميم واسع يمنح أصابعك حرية الحركة.", "Viel Platz für die Zehen.", "De la place pour les orteils."], "Layers of comfort.": ["طبقات من الراحة.", "Schichten voller Komfort.", "Des couches de confort."], "Each layer has one job: hold, cushion and grip.": ["لكل طبقة وظيفة: الاحتواء والتبطين والثبات.", "Jede Schicht hat eine Aufgabe: Halt, Dämpfung und Grip.", "Chaque couche a son rôle : maintien, amorti et adhérence."], "The upper": ["الطبقة العلوية", "Das Obermaterial", "Le dessus"], "holds your foot gently and leaves it room to breathe.": ["تحتضن قدمك برفق وتترك لها مساحة للتنفس.", "hält den Fuß sanft und lässt ihm Luft.", "maintient le pied en douceur et le laisse respirer."], "The footbed": ["طبقة الفرش", "Das Fußbett", "La semelle intérieure"], "is where your foot rests, softening each step.": ["هي موضع استقرار قدمك، وتلطّف كل خطوة.", "trägt den Fuß und federt jeden Schritt ab.", "accueille le pied et adoucit chaque pas."], "The outsole": ["النعل الخارجي", "Die Laufsohle", "La semelle extérieure"], "meets the ground and helps you walk steadily.": ["تلامس الأرض وتساعدك على المشي بثبات.", "berührt den Boden und gibt sicheren Tritt.", "touche le sol et stabilise la marche."], "Walking comfort": ["المشي براحة", "Bequem gehen", "Marcher à l'aise"], "Every step,": ["كل خطوة،", "Jeder Schritt,", "Chaque pas,"], "made easier.": ["أسهل وأخف.", "ganz leicht.", "tout en douceur."], "Soft foam meets your foot at every step": ["رغوة ناعمة تستقبل قدمك مع كل خطوة", "Weicher Schaum bei jedem Schritt", "Une mousse douce à chaque pas"], "and keeps walking pleasant. Pick your usual size and enjoy the roomy fit.": ["وتجعل المشي ممتعاً. اختر مقاسك المعتاد واستمتع بالاتساع المريح.", "und macht das Gehen angenehm. Wähle deine übliche Größe.", "et rend la marche agréable. Prenez votre pointure habituelle."], "Built in": ["مكوّن من", "Aufgebaut aus", "Composée de"], "3 layers": ["3 طبقات", "3 Schichten", "3 couches"], "that work together": ["تعمل معاً", "die zusammenwirken", "qui travaillent ensemble"], "Goes on in": ["ترتديه في", "Angezogen in", "Enfilée en"], "1 step": ["خطوة واحدة", "1 Schritt", "1 geste"], "with no laces": ["دون أربطة", "ohne Schnürsenkel", "sans lacets"], "Walk at your pace": ["امشِ على راحتك", "Geh in deinem Tempo", "Marchez à votre rythme"], "Made for comfort": ["مصمم للراحة", "Für Komfort gemacht", "Pensée pour le confort"], "For the whole family": ["لكل العائلة", "Für die ganze Familie", "Pour toute la famille"], "Walking.": ["المشي.", "Gehen.", "Marche."], "Light enough for daily errands.": ["خفيف لمشاويرك اليومية.", "Leicht genug für den Alltag.", "Légère pour les courses du quotidien."], "Soft support under your feet.": ["دعم ناعم تحت قدميك.", "Sanfter Halt unter den Füßen.", "Un soutien doux sous les pieds."], "Family.": ["العائلة.", "Familie.", "Famille."], "Find a colour for everyone.": ["لون يناسب كل فرد.", "Eine Farbe für alle.", "Une couleur pour chacun."], "Soft, light and easy to clean.": ["ناعم وخفيف وسهل التنظيف.", "Weich, leicht und pflegeleicht.", "Douce, légère et facile à nettoyer."], "Red": ["أحمر", "Rot", "Rouge"], "Size exchange": ["تبديل المقاس", "Größentausch", "Échange de taille"], "Swap for a size that fits better.": ["بدّله بمقاس أنسب لك.", "Tausche gegen eine passendere Größe.", "Échangez contre une meilleure taille."], "Walk in comfort": ["امشِ براحة", "Bequem unterwegs", "Marchez à l'aise"], "CROCSI shoes": ["أحذية CROCSI", "CROCSI Schuhe", "Chaussures CROCSI"], "Lilac Crocs": ["Crocs بنفسجي", "Crocs Flieder", "Crocs lilas"], "Graphite Crocs": ["Crocs رمادي غامق", "Crocs Graphit", "Crocs graphite"], "Sand Crocs": ["Crocs بيج", "Crocs Sand", "Crocs sable"], "Mist Crocs": ["Crocs أزرق فاتح", "Crocs Nebelblau", "Crocs bleu brume"], "Red Crocs": ["Crocs أحمر", "Crocs Rot", "Crocs rouge"], "Layers": ["الطبقات", "Schichten", "Les couches"], "Everyday comfort": ["راحة يومية", "Komfort im Alltag", "Confort quotidien"]};
 const svgf=b=>`<svg class="flag" viewBox="0 0 30 20" aria-hidden="true">${b}</svg>`;
 const LANGS={
 ar:["العربية",svgf('<path fill="#fff" d="M0 0h30v20H0z"/><path fill="#063" d="M0 0h15v20H0z"/><path fill="#d21034" d="M18.8 6.8a5 5 0 1 0 0 6.400 4 4 0 1 1 0-6.400z"/><path fill="#d21034" d="m14.2 10 4.6-1.5-2.8 3.9V7.600l2.800 3.900z"/>')],
@@ -274,7 +309,7 @@ const openLangs=o=>{langs.hidden=!o;lbtn.setAttribute("aria-expanded",o)};
 function setLang(l){lang=l;save("lang",l);const h=document.documentElement;h.lang=l;h.dir=l=="ar"?"rtl":"ltr";
 lbtn.innerHTML=LANGS[l][1]+"<span aria-hidden='true'>▾</span>";
 [...langs.children].forEach(b=>b.setAttribute("aria-checked",b.dataset.l==l));translate();
-$$("[data-price]").forEach(e=>e.textContent=money(PRICE*e.dataset.price))}
+$$("[data-price]").forEach(e=>e.textContent=money(PRICE*e.dataset.price));if(document.querySelector("#com").options.length){sum();fillCommunes()}}
 lbtn.onclick=e=>{e.stopPropagation();openLangs(langs.hidden)};
 langs.onclick=e=>{const b=e.target.closest("[data-l]");if(b){setLang(b.dataset.l);openLangs(false)}};
 addEventListener("click",e=>{if(!langs.contains(e.target))openLangs(false)});
@@ -348,20 +383,126 @@ $(".eq").innerHTML=[90,70,80].map((w,i)=>`<i style="width:${w}%;animation-delay:
 let color=1;const sw=$("#sw");sw.innerHTML=C.map(c=>`<button style="--s:${c[2]}" aria-label="${c[0]}"></button>`).join("");
 function pick(i){color=i;paint($("#pstage"),i);$("#cname").textContent=tr(C[i][0]);[...sw.children].forEach((b,j)=>b.setAttribute("aria-pressed",i==j))}
 [...sw.children].forEach((b,i)=>b.onclick=()=>pick(i));pick(1);
-$("#serv").innerHTML=[["Delivery available","At your door in two to four days.","M2 6h11v11H2zM13 10h5l3 4v3h-8M6 19a2 2 0 1 0 .1 0M17 19a2 2 0 1 0 .1 0"],["Easy returns","Send it back if it isn't for you.","M9 6 4 11l5 5M4 11h10a6 6 0 0 1 0 12"],["Size exchange","Swap for a size that fits better.","M4 9a8 8 0 0 1 14-3l2 2M20 3v5h-5M20 15a8 8 0 0 1-14 3l-2-2M4 21v-5h5"]].map(([h,t,d])=>`<div class="card"><svg class="i" viewBox="0 0 24 24"><path d="${d}"/></svg><h3>${h}</h3><p>${t}</p></div>`).join("");
 
 let tt;
 function toast(m){const t=$("#toast");t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,2200)}
 
 // cart: {colour index: quantity}
-let cart={};
+let cart={},sizes={};
+try{sizes=JSON.parse(localStorage.getItem("sizes"))||{}}catch(e){}
 try{const v=JSON.parse(localStorage.getItem("cart"))||{};for(const k in v)if(C[k]&&v[k]>0)cart[k]=Math.floor(v[k])}catch(e){}
 function draw(){
 const ks=Object.keys(cart),count=ks.reduce((t,k)=>t+cart[k],0);
 $("#bagn").textContent=count||"";
-$("#items").innerHTML=count?ks.map(k=>`<div class="item"><div class="th">${hp(+k)}</div><div class="info"><b>CROCSI</b> · <span>${C[k][0]}</span><br><bdi data-price="${cart[k]}">${money(PRICE*cart[k])}</bdi><div class="qty"><button data-k="${k}" data-q="-1" aria-label="Decrease">−</button><span>${cart[k]}</span><button data-k="${k}" data-q="1" aria-label="Increase">+</button><button class="rm" data-k="${k}" data-q="0">Remove</button></div></div></div>`).join("")+`<div class="total"><span>Total</span><bdi data-price="${count}">${money(PRICE*count)}</bdi></div><p style="color:var(--mute)">Online payment is not set up yet.</p>`:`<p style="color:var(--mute)">Your cart is empty. Pick a colour and press Buy.</p>`;
+$("#items").innerHTML=count?ks.map(k=>`<div class="item"><div class="th">${hp(+k)}</div><div class="info"><b>CROCSI</b> · <span>${C[k][0]}</span><br><bdi data-price="${cart[k]}">${money(PRICE*cart[k])}</bdi><select data-size="${k}" aria-label="Size"><option value="">Size</option>${[38,39,40,41,42,43,44,45].map(z=>`<option value="${z}"${sizes[k]==z?" selected":""}>${z}</option>`).join("")}</select><div class="qty"><button data-k="${k}" data-q="-1" aria-label="Decrease">−</button><span>${cart[k]}</span><button data-k="${k}" data-q="1" aria-label="Increase">+</button><button class="rm" data-k="${k}" data-q="0">Remove</button></div></div></div>`).join("")+`<p style="color:var(--mute)">Online payment is not set up yet.</p>`:`<p style="color:var(--mute)">Your cart is empty. Pick a colour and press Buy.</p>`;
+$("#order").hidden=!count;sum();
 apply();translate($("#cart"));
 try{localStorage.setItem("cart",JSON.stringify(cart))}catch(e){}}
+// ===== تأكيد الطلب =====
+// ضع رقم واتساب المتجر بالصيغة الدولية، مثال: 213550000000
+const STORE_WHATSAPP="213559460327";
+// ===== أسعار التوصيل لكل ولاية (دج) =====
+// استبدل null بالسعر، مثال: 16: 400,   (0 = توصيل مجاني)
+const DELIVERY={
+  1: null, // أدرار - Adrar
+  2: null, // الشلف - Chlef
+  3: null, // الأغواط - Laghouat
+  4: null, // أم البواقي - Oum El Bouaghi
+  5: null, // باتنة - Batna
+  6: null, // بجاية - Béjaïa
+  7: null, // بسكرة - Biskra
+  8: null, // بشار - Béchar
+  9: null, // البليدة - Blida
+  10: null, // البويرة - Bouira
+  11: null, // تمنراست - Tamanrasset
+  12: null, // تبسة - Tébessa
+  13: null, // تلمسان - Tlemcen
+  14: null, // تيارت - Tiaret
+  15: null, // تيزي وزو - Tizi Ouzou
+  16: null, // الجزائر - Alger
+  17: null, // الجلفة - Djelfa
+  18: null, // جيجل - Jijel
+  19: null, // سطيف - Sétif
+  20: null, // سعيدة - Saïda
+  21: null, // سكيكدة - Skikda
+  22: null, // سيدي بلعباس - Sidi Bel Abbès
+  23: null, // عنابة - Annaba
+  24: null, // قالمة - Guelma
+  25: null, // قسنطينة - Constantine
+  26: null, // المدية - Médéa
+  27: null, // مستغانم - Mostaganem
+  28: null, // المسيلة - M'Sila
+  29: null, // معسكر - Mascara
+  30: null, // ورقلة - Ouargla
+  31: null, // وهران - Oran
+  32: null, // البيض - El Bayadh
+  33: null, // إليزي - Illizi
+  34: null, // برج بوعريريج - Bordj Bou Arréridj
+  35: null, // بومرداس - Boumerdès
+  36: null, // الطارف - El Tarf
+  37: null, // تندوف - Tindouf
+  38: null, // تيسمسيلت - Tissemsilt
+  39: null, // الوادي - El Oued
+  40: null, // خنشلة - Khenchela
+  41: null, // سوق أهراس - Souk Ahras
+  42: null, // تيبازة - Tipaza
+  43: null, // ميلة - Mila
+  44: null, // عين الدفلى - Aïn Defla
+  45: null, // النعامة - Naâma
+  46: null, // عين تموشنت - Aïn Témouchent
+  47: null, // غرداية - Ghardaïa
+  48: null, // غليزان - Relizane
+  49: null, // تيميمون - Timimoun
+  50: null, // برج باجي مختار - Bordj Badji Mokhtar
+  51: null, // أولاد جلال - Ouled Djellal
+  52: null, // بني عباس - Béni Abbès
+  53: null, // عين صالح - In Salah
+  54: null, // عين قزام - In Guezzam
+  55: null, // تقرت - Touggourt
+  56: null, // جانت - Djanet
+  57: null, // المغير - El M'Ghair
+  58: null, // المنيعة - El Meniaa
+  59: null, // أفلو - Aflou
+  60: null, // بريكة - Barika
+  61: null, // القنطرة - El Kantara
+  62: null, // بئر العاتر - Bir El Ater
+  63: null, // العريشة - El Aricha
+  64: null, // قصر الشلالة - Ksar Chellala
+  65: null, // عين وسارة - Aïn Ouessara
+  66: null, // مسعد - Messaad
+  67: null, // قصر البخاري - Ksar El Boukhari
+  68: null, // بوسعادة - Bou Saâda
+  69: null, // الأبيض سيدي الشيخ - El Abiodh Sidi Cheikh
+};
+const W=[["أدرار", "Adrar"], ["الشلف", "Chlef"], ["الأغواط", "Laghouat"], ["أم البواقي", "Oum El Bouaghi"], ["باتنة", "Batna"], ["بجاية", "Béjaïa"], ["بسكرة", "Biskra"], ["بشار", "Béchar"], ["البليدة", "Blida"], ["البويرة", "Bouira"], ["تمنراست", "Tamanrasset"], ["تبسة", "Tébessa"], ["تلمسان", "Tlemcen"], ["تيارت", "Tiaret"], ["تيزي وزو", "Tizi Ouzou"], ["الجزائر", "Alger"], ["الجلفة", "Djelfa"], ["جيجل", "Jijel"], ["سطيف", "Sétif"], ["سعيدة", "Saïda"], ["سكيكدة", "Skikda"], ["سيدي بلعباس", "Sidi Bel Abbès"], ["عنابة", "Annaba"], ["قالمة", "Guelma"], ["قسنطينة", "Constantine"], ["المدية", "Médéa"], ["مستغانم", "Mostaganem"], ["المسيلة", "M'Sila"], ["معسكر", "Mascara"], ["ورقلة", "Ouargla"], ["وهران", "Oran"], ["البيض", "El Bayadh"], ["إليزي", "Illizi"], ["برج بوعريريج", "Bordj Bou Arréridj"], ["بومرداس", "Boumerdès"], ["الطارف", "El Tarf"], ["تندوف", "Tindouf"], ["تيسمسيلت", "Tissemsilt"], ["الوادي", "El Oued"], ["خنشلة", "Khenchela"], ["سوق أهراس", "Souk Ahras"], ["تيبازة", "Tipaza"], ["ميلة", "Mila"], ["عين الدفلى", "Aïn Defla"], ["النعامة", "Naâma"], ["عين تموشنت", "Aïn Témouchent"], ["غرداية", "Ghardaïa"], ["غليزان", "Relizane"], ["تيميمون", "Timimoun"], ["برج باجي مختار", "Bordj Badji Mokhtar"], ["أولاد جلال", "Ouled Djellal"], ["بني عباس", "Béni Abbès"], ["عين صالح", "In Salah"], ["عين قزام", "In Guezzam"], ["تقرت", "Touggourt"], ["جانت", "Djanet"], ["المغير", "El M'Ghair"], ["المنيعة", "El Meniaa"], ["أفلو", "Aflou"], ["بريكة", "Barika"], ["القنطرة", "El Kantara"], ["بئر العاتر", "Bir El Ater"], ["العريشة", "El Aricha"], ["قصر الشلالة", "Ksar Chellala"], ["عين وسارة", "Aïn Ouessara"], ["مسعد", "Messaad"], ["قصر البخاري", "Ksar El Boukhari"], ["بوسعادة", "Bou Saâda"], ["الأبيض سيدي الشيخ", "El Abiodh Sidi Cheikh"]];
+$("#wil").innerHTML='<option value="">Choose your wilaya</option>'+W.map(([a,f],i)=>`<option value="${i+1}">${String(i+1).padStart(2,"0")} - ${a} - ${f}</option>`).join("");
+// ===== البلديات =====
+let COMMUNES=null;
+const loadJson=u=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{const a=Array.isArray(j)?j:j.communes;if(!a||!a.length||!a[0].wilaya_code)throw 0;return a});
+loadJson("communes.json").catch(()=>loadJson("https://raw.githubusercontent.com/MGhemri/DZ_cities_69_wilayas/main/data/communes.json")).then(a=>COMMUNES=a).catch(()=>COMMUNES=[]).then(fillCommunes);
+function fillCommunes(){const w=+$("#wil").value,sel=$("#com"),inp=$("#com2");
+const list=(COMMUNES||[]).filter(c=>+c.wilaya_code===w).map(c=>[c.nom_ar,c.nom_latin||c.nom_fr||c.nom_ascii].filter(Boolean).join(" - ")).filter(Boolean).sort();
+const manual=COMMUNES!==null&&!!w&&!list.length;
+sel.hidden=manual;sel.disabled=manual||!list.length;sel.required=!manual;inp.hidden=!manual;inp.required=manual;
+sel.replaceChildren(new Option(tr("Choose your commune"),""),...list.map(x=>new Option(x,x)))}
+function sum(){const count=Object.values(cart).reduce((t,q)=>t+q,0),items=count*PRICE,d=DELIVERY[$("#wil").value],known=typeof d==="number";
+const row=(k,v)=>`<div><span>${tr(k)}</span><bdi>${v}</bdi></div>`;
+$("#sum").innerHTML=row("Products",money(items))+row("Delivery",known?money(d):tr($("#wil").value?"To be confirmed":"Choose your wilaya"))+row("Total",known?money(items+d):"—")}
+$("#wil").addEventListener("change",()=>{fillCommunes();sum()});
+$("#items").addEventListener("change",e=>{const k=e.target.dataset.size;if(k===undefined)return;sizes[k]=e.target.value;$("#omsg").textContent="";try{localStorage.setItem("sizes",JSON.stringify(sizes))}catch(x){}});
+$("#order").onsubmit=e=>{e.preventDefault();const f=e.target,msg=$("#omsg"),say=t=>msg.textContent=tr(t),ks=Object.keys(cart);
+const name=f.elements.name.value.trim(),phone=f.elements.phone.value.replace(/[\s.-]/g,""),w=+f.elements.wilaya.value;
+if(ks.some(k=>!sizes[k]))return say("Choose a size for each item.");
+if(name.length<3)return say("Enter your name.");
+if(!/^(0[5-7]\d{8}|\+213[5-7]\d{8})$/.test(phone))return say("Enter a valid phone number.");
+const commune=(f.elements.commune2.hidden?f.elements.commune.value:f.elements.commune2.value).trim();
+if(!commune)return say("Choose your commune");
+if(!STORE_WHATSAPP)return say("Order not sent: the store number is not set.");
+const lines=ks.map(k=>`- ${C[k][0]} | ${sizes[k]} | x${cart[k]}`).join("\n"),items=ks.reduce((t,k)=>t+cart[k],0)*PRICE,d=DELIVERY[w],known=typeof d==="number";
+const text=`طلب جديد CROCSI\nالاسم: ${name}\nالهاتف: ${phone}\nالولاية: ${w} - ${W[w-1][0]}\n${lines}\nالبلدية: ${commune}\nالمنتجات: ${items} دج\nالتوصيل: ${known?d+" دج":"يُحدد لاحقاً"}\nالإجمالي: ${known?(items+d)+" دج":"يُحدد لاحقاً"}`;
+say("Press send in WhatsApp to finish your order.");
+location.href=`https://wa.me/${STORE_WHATSAPP}?text=${encodeURIComponent(text)}`};
+
 $("#items").onclick=e=>{const b=e.target.closest("[data-q]");if(!b)return;const k=b.dataset.k,q=+b.dataset.q;cart[k]=q?cart[k]+q:0;if(cart[k]<1)delete cart[k];draw()};
 $$("[data-buy]").forEach(b=>b.onclick=()=>{const i=b.closest(".pick")?color:1;cart[i]=(cart[i]||0)+1;draw();toast(tr("{c} added to cart").replace("{c}",tr(C[i][0])))});
 draw();
@@ -370,7 +511,7 @@ draw();
 const X=[...C.map((c,i)=>[c[0]+" Crocs","Colour","color colour لون حذاء crocs "+["بنفسجي","أسود رمادي","بيج","أزرق","أحمر"][i],i]),
 ["Walking comfort","Feature","walk step مشي راحة",".anc"],["Layers","Feature","upper footbed outsole طبقات","#sound"],
 ["Highlights","Section","comfort foam rinse مميزات راحة","#highlights"],["Everyday comfort","Feature","walking family مشي عائلة","#everyday"],
-["Price and colours","Shop","buy cost سعر شراء الوان","#sw"],["Delivery and returns","Service","shipping pay trade توصيل ارجاع دفع","#serv"]];
+["Price and colours","Shop","buy cost سعر شراء الوان","#sw"]];
 function find(){const q=$("#q").value.trim().toLowerCase(),r=X.filter(x=>(x[0]+" "+x[1]+" "+x[2]+" "+tr(x[0])+" "+tr(x[1])).toLowerCase().includes(q));
 $("#results").innerHTML=r.length?r.map(x=>`<button class="res" data-n="${X.indexOf(x)}"><i style="${typeof x[3]=="number"?"--s:"+C[x[3]][2]:""}"></i>${x[0]}<small>${x[1]}</small></button>`).join(""):`<p style="padding:20px 4px;color:var(--mute)">No results. Try a colour or "battery".</p>`;translate($("#results"))}
 $("#q").oninput=find;
